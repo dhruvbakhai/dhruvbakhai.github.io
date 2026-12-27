@@ -1,9 +1,8 @@
 # Portfolio
 
-Dhruv Bakhai's personal site. You drive through a small 3D city at night to find the work.
+The personal site of Dhruv Bakhai, full stack developer. Live at https://dhruvbakhai.github.io
 
-Built with React, TypeScript, Three.js (React Three Fiber) and Vite. There are no 3D model files: every
-building is drawn with code.
+Built with React, TypeScript and Vite. The moving background is a small WebGL shader, with no 3D library.
 
 ## Run it
 
@@ -16,14 +15,14 @@ npm run build    # makes the dist folder, ready to put on any web server
 npm test         # tests the workflow rules
 ```
 
+Every push to `main` is tested, built and published by GitHub Actions.
+
 ## Where things are
 
 | Path | What it does |
 | --- | --- |
-| `src/content.ts` | The facts: stops, jobs, company projects, skills, links |
+| `src/content.ts` | Jobs, projects, skills and links |
 | `src/sections/` | One file for each part of the page |
-| `src/scene/City.tsx` | Driving, camera and signs |
-| `src/scene/blocks.ts` | Every building, as plain data |
-| `src/scene/road.ts` | The road, as a bit of maths |
-| `src/workflow.ts` | The rules behind the ticket simulation |
+| `src/Silk.tsx` | The moving background of the first screen |
+| `src/workflow.ts` | The rules behind the AI workflow example |
 | `src/styles.css` | All styles |

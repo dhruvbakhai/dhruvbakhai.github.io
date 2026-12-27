@@ -1,9 +1,9 @@
 import { contact } from './content'
-import { About } from './sections/About'
 import { Contact } from './sections/Contact'
+import { Experience } from './sections/Experience'
 import { Hero } from './sections/Hero'
 import { Projects } from './sections/Projects'
-import { Work } from './sections/Work'
+import { Skills } from './sections/Skills'
 import { Workflow } from './sections/Workflow'
 
 export function App() {
@@ -12,19 +12,19 @@ export function App() {
       <header>
         <a className="name" href="#top">Dhruv Bakhai</a>
         <nav aria-label="Sections">
-          <a href="#work">Work</a>
-          <a href="#workflow">AI workflow</a>
+          <a href="#experience">Experience</a>
           <a href="#projects">Projects</a>
-          <a href="#about">About</a>
+          <a href="#workflow">AI workflow</a>
+          <a href="#skills">Skills</a>
         </nav>
         <a className="button" href={`mailto:${contact.email}`}>Email me</a>
       </header>
       <main>
         <Hero />
-        <Work />
-        <Workflow />
+        <Experience />
         <Projects />
-        <About />
+        <Workflow />
+        <Skills />
         <Contact />
       </main>
     </>

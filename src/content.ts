@@ -6,55 +6,83 @@ export const contact = {
   github: 'https://github.com/dhruvbakhai',
 }
 
-export type StopId = 'work' | 'workflow' | 'projects' | 'about' | 'contact'
-
-// "at" is how far along the ring road the stop is, from 0 to 1.
-export const stops: { id: StopId; name: string; at: number; line: string }[] = [
-  { id: 'work', name: 'Work', at: 0.09, line: 'Fleet, healthcare and lending platforms.' },
-  { id: 'workflow', name: 'AI workflow', at: 0.34, line: 'Agents that plan, build, review and test a change.' },
-  { id: 'projects', name: 'Projects', at: 0.5, line: 'Full stack products, from database to interface.' },
-  { id: 'about', name: 'About', at: 0.7, line: 'Experience, skills and education.' },
-  { id: 'contact', name: 'Contact', at: 0.9, line: 'Open to full stack roles.' },
-]
-
-export const work = [
-  {
-    name: 'Fleet management platform',
-    where: 'Vivansh Infotech, 2025 to now',
-    text: 'One app that many transport companies share, each seeing only its own vehicles. It covers inspections, maintenance and repair orders, with several outside services connected.',
-    part: 'I work on the web app, and led the team for a period.',
-    flow: ['Inspection', 'Defect', 'Repair order', 'Cost report'],
-    tools: 'Nuxt, Vuetify, Kendo UI',
-  },
-  {
-    name: 'Healthcare platform',
-    where: 'Sublime Data Systems, 2023 to 2025',
-    text: 'Separate portals for patients, therapists and admins, where each role gets its own screens and its own access.',
-    part: 'I worked across the stack: the portals, REST APIs in NestJS, and push notifications.',
-    flow: ['Patients', 'Therapists', 'Admins'],
-    separate: true, // three portals, not steps that follow each other
-    tools: 'React, Next.js, Redux, NestJS, Prisma',
-  },
-  {
-    name: 'Loan management system',
-    where: 'Sublime Data Systems, 2023 to 2025',
-    text: 'A customer app and an admin app for a lender, kept in one repository so they share the same components and rules.',
-    part: 'I led the structure of both apps and mentored junior developers.',
-    flow: ['Apply', 'Assess', 'Sign', 'Pay out', 'Repay'],
-    tools: 'Next.js, MUI, Zustand, Nx',
-  },
-]
-
 export const jobs = [
-  { years: 'Jun 2025 to now', title: 'Software Engineer', place: 'Vivansh Infotech' },
-  { years: 'Jun 2023 to Jun 2025', title: 'Software Engineer, Full Stack', place: 'Sublime Data Systems' },
-  { years: 'May 2022 to Jun 2023', title: 'Associate Software Engineer, DevOps', place: 'Apexon' },
-  { years: '2018 to 2022', title: 'BE, Computer Engineering', place: 'LDRP Institute, Gandhinagar' },
+  {
+    years: '2025 to now',
+    title: 'Software Engineer',
+    company: 'Vivansh Infotech',
+    work: [
+      {
+        name: 'Fleet management platform',
+        text: 'A multi-tenant product where each transport company sees only its own vehicles. It covers inspections, maintenance, repair orders and cost reports, and connects to several third-party services. I also led the team for a period.',
+        tools: ['Nuxt', 'Vue', 'Vuetify', 'Kendo UI'],
+      },
+    ],
+  },
+  {
+    years: '2023 to 2025',
+    title: 'Software Engineer, Full Stack',
+    company: 'Sublime Data Systems',
+    work: [
+      {
+        name: 'Healthcare platform',
+        text: 'Separate portals for patients, therapists and admins, each with its own access. I worked on the portals, on REST APIs in NestJS, and on push notifications.',
+        tools: ['React', 'Next.js', 'NestJS', 'Prisma', 'Redux'],
+      },
+      {
+        name: 'Loan management system',
+        text: 'A customer app and an admin app in one monorepo, covering application, assessment, signing, payout and repayment. I led the structure of both apps and mentored junior developers.',
+        tools: ['Next.js', 'Nx', 'MUI', 'Zustand'],
+      },
+    ],
+  },
+  {
+    years: '2022 to 2023',
+    title: 'Associate Software Engineer, DevOps',
+    company: 'Apexon',
+    work: [
+      {
+        name: 'Build and release pipelines',
+        text: 'Built and maintained CI/CD pipelines that test and deploy automatically, and put applications into containers together with the development teams.',
+        tools: ['Jenkins', 'GitLab CI', 'Docker'],
+      },
+    ],
+  },
+]
+
+export const projects = [
+  {
+    id: 'tableserve',
+    name: 'TableServe',
+    summary: 'QR ordering for restaurants, from the first scan to the paid bill.',
+    points: [
+      'Guests order together from their phones, and the kitchen sees it live.',
+      'GST bills, coupons, refunds and weekly payouts to each branch.',
+      'The same order sent twice is saved once. Failed background jobs retry on their own.',
+    ],
+    tools: ['React', 'Express', 'PostgreSQL', 'Redis', 'Prisma'],
+    wide: { src: './shots/tableserve-kitchen.jpg', width: 1600, height: 790, alt: 'TableServe kitchen screen with live orders' },
+    phone: { src: './shots/tableserve-guest.jpg', width: 780, height: 1600, alt: 'TableServe menu on a guest’s phone' },
+  },
+  {
+    id: 'devtinder',
+    name: 'DevTinder',
+    summary: 'A matching app for developers, from sign-up to connection.',
+    points: [
+      'Login tokens stay in a cookie that scripts can’t read.',
+      'Too many failed logins block that address for a while.',
+      'Backend tests run on their own temporary database.',
+    ],
+    tools: ['React', 'TypeScript', 'Express', 'MongoDB', 'Docker'],
+    code: 'https://github.com/dhruvbakhai/devTinder',
+    wide: { src: './shots/devtinder-feed.jpg', width: 1366, height: 860, alt: 'DevTinder discover page with a developer’s card' },
+    phone: { src: './shots/devtinder-phone.jpg', width: 390, height: 844, alt: 'DevTinder discover page on a phone' },
+  },
 ]
 
 export const skills = [
-  { name: 'Frontend', list: 'React, Next.js, Vue, Nuxt, TypeScript, Redux Toolkit, TanStack Query' },
-  { name: 'Backend', list: 'Node.js, Express, NestJS, REST APIs, WebSockets' },
-  { name: 'Data', list: 'PostgreSQL, MongoDB, Prisma, Mongoose' },
-  { name: 'Delivery', list: 'Docker, AWS, GitLab CI, Jenkins, Cypress, Jest' },
+  { name: 'Frontend', list: ['React', 'Next.js', 'Vue', 'Nuxt', 'TypeScript', 'Redux Toolkit', 'TanStack Query'] },
+  { name: 'Backend', list: ['Node.js', 'Express', 'NestJS', 'REST APIs', 'WebSockets'] },
+  { name: 'Data', list: ['PostgreSQL', 'MongoDB', 'Redis', 'Prisma', 'Mongoose'] },
+  { name: 'Delivery', list: ['Docker', 'AWS', 'GitLab CI', 'GitHub Actions', 'Jenkins', 'Cypress', 'Jest'] },
 ]

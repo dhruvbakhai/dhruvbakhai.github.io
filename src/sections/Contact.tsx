@@ -15,17 +15,15 @@ export function Contact() {
   }
 
   return (
-    <footer className="band contact" id="contact">
-      <h2>Let’s work together</h2>
-      <p className="lead">I’m open to full stack roles.</p>
-      <p className="email">{contact.email}</p>
+    <footer className="band" id="contact">
+      <h2>Contact</h2>
+      <p className="summary">I’m open to full stack roles.</p>
+      <a className="email" href={`mailto:${contact.email}`}>{contact.email}</a>
       <div className="links">
-        <a className="button" href={`mailto:${contact.email}`}>Email me</a>
-        <button className="button plain" onClick={copyEmail}>{copied ? 'Copied' : 'Copy the address'}</button>
+        <button className="button" onClick={copyEmail}>{copied ? 'Copied' : 'Copy the address'}</button>
         <a className="button plain" href={contact.linkedin}>LinkedIn</a>
         <a className="button plain" href={contact.github}>GitHub</a>
       </div>
-      <p className="small">Built with React, TypeScript and Three.js.</p>
     </footer>
   )
 }

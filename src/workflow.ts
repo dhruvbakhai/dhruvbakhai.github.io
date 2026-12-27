@@ -69,11 +69,11 @@ export function runTicket(failure?: Failure): Step[] {
 export const tickets: { name: string; failure?: Failure }[] = [
   {
     name: 'A security check is missing',
-    failure: { stage: 'Code review', times: 1, note: 'One company could read another’s data. Sent back.' },
+    failure: { stage: 'Code review', times: 1, note: 'One company could read another’s data.' },
   },
   {
     name: 'QA fails three times',
-    failure: { stage: 'QA', times: 3, note: 'An acceptance check failed. Sent back.' },
+    failure: { stage: 'QA', times: 3, note: 'An acceptance check failed.' },
   },
   { name: 'Everything passes' },
 ]

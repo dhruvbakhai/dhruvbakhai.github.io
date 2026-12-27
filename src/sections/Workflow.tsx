@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
-import { runTicket, stages, tickets } from '../workflow'
+import { type Result, runTicket, tickets } from '../workflow'
 
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+const resultNames: Record<Result, string> = { pass: 'Passed', fail: 'Sent back', stop: 'Stopped' }
 
 export function Workflow() {
   const [picked, setPicked] = useState(0)
@@ -10,7 +11,7 @@ export function Workflow() {
 
   useEffect(() => {
     if (shown >= steps.length) return
-    const timer = setTimeout(() => setShown(shown + 1), 480)
+    const timer = setTimeout(() => setShown(shown + 1), 260)
     return () => clearTimeout(timer)
   }, [shown, steps.length])
 
@@ -19,48 +20,47 @@ export function Workflow() {
     setShown(calm ? runTicket(tickets[index].failure).length : 1)
   }
 
-  const visible = steps.slice(0, shown)
-  const now = visible[visible.length - 1]
-  // Where a step sits on the chart, in percent.
-  const x = (i: number) => ((i + 0.5) / steps.length) * 100
-  const y = (stage: string) => ((stages.indexOf(stage as (typeof stages)[number]) + 0.5) / stages.length) * 100
-
   return (
-    <section className="band workflow" id="workflow">
-      <h2>AI agents that check each other’s work</h2>
-      <p className="lead">
-        I helped build a ticket-to-pull-request workflow with Claude for an app that many companies share. Each agent
-        starts with fresh context, and the agent that writes the code never reviews it. Pick a ticket to follow it.
-      </p>
-
-      <div className="tickets" role="group" aria-label="Pick a ticket">
-        {tickets.map((ticket, i) => (
-          <button key={ticket.name} aria-pressed={i === picked} onClick={() => run(i)}>{ticket.name}</button>
-        ))}
+    <section className="band split" id="workflow">
+      <div>
+        <h2>AI workflow</h2>
+        <p className="summary">
+          I helped build a workflow with Claude that takes a ticket and prepares a reviewed pull request, for a product
+          that many companies share.
+        </p>
+        <dl className="rules">
+          <div>
+            <dt>The writer never reviews</dt>
+            <dd>Every agent starts with fresh context and reads the real code.</dd>
+          </div>
+          <div>
+            <dt>Company data stays separate</dt>
+            <dd>Reviewers look for the check in the code. QA then tries to open another company’s data.</dd>
+          </div>
+          <div>
+            <dt>People decide</dt>
+            <dd>After three failures the agents stop. A person always does the final review.</dd>
+          </div>
+        </dl>
       </div>
 
-      <div className="route">
-        <ol>
-          {stages.map((stage) => <li key={stage} data-now={stage === now.stage}>{stage}</li>)}
-        </ol>
-        <div className="map">
-          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-            <polyline points={visible.map((step, i) => `${x(i)},${y(step.stage)}`).join(' ')} />
-          </svg>
-          {visible.map((step, i) => (
-            <i key={i} data-result={step.result} data-now={i === visible.length - 1} style={{ left: `${x(i)}%`, top: `${y(step.stage)}%` }} />
+      <div className="run">
+        <div className="run-tabs" role="group" aria-label="Pick an example">
+          {tickets.map((ticket, i) => (
+            <button key={ticket.name} aria-pressed={i === picked} onClick={() => run(i)}>{ticket.name}</button>
           ))}
         </div>
+        <ol>
+          {steps.map((step, i) => (
+            <li key={i} data-result={step.result} data-shown={i < shown}>
+              <span>{step.stage}</span>
+              <b>{resultNames[step.result]}</b>
+              {step.result !== 'pass' && <p>{step.note}</p>}
+            </li>
+          ))}
+        </ol>
+        <p className="soft">A simulation of the workflow’s rules, not a recording of a real ticket.</p>
       </div>
-
-      <p className="verdict" data-result={now.result} aria-live="polite">
-        <b>{now.stage}</b>
-        <span>{now.note}</span>
-      </p>
-      <p className="small">
-        A small simulation of the real rules. The original is a set of prompts and scripts that runs inside the
-        development process.
-      </p>
     </section>
   )
 }
