@@ -89,17 +89,9 @@ export const skills = [
 ]
 
 export const certificate = {
-  level: 'Associate',
   exam: 'SAA-C03',
   issued: 'March 2023',
-  text: 'Certified by Amazon Web Services to design systems that are secure, stay up, perform well and keep costs under control.',
-  // The share of each topic in the official exam guide.
-  topics: [
-    { name: 'Secure architectures', share: 30 },
-    { name: 'Resilient architectures', share: 26 },
-    { name: 'High-performing architectures', share: 24 },
-    { name: 'Cost-optimized architectures', share: 20 },
-  ],
+  text: 'Covers designing cloud systems that are secure, stay up when something fails, perform well and keep costs under control.',
 }
 
 export const education = {

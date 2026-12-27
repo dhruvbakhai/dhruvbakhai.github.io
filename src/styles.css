@@ -69,7 +69,7 @@ header .button { min-height: 44px; padding-inline: 18px; }
 h1 { font-size: clamp(2.7rem, 6.2vw, 5.7rem); line-height: 1; letter-spacing: -0.055em; }
 h1 span { display: block; color: var(--blue); }
 .hero .summary { margin: 28px 0 34px; max-width: 40ch; }
-.ribbon {
+.hero .ribbon {
   position: absolute; right: 0; top: 0; width: 62%; height: 100%;
   mask-image: linear-gradient(90deg, transparent 6%, #000 48%);
 }
@@ -141,17 +141,22 @@ h1 span { display: block; color: var(--blue); }
 .skills li { font-size: clamp(1.15rem, 1.8vw, 1.4rem); line-height: 1.6; letter-spacing: -0.02em; }
 
 /* Certification */
-.certification {
-  display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px clamp(40px, 7vw, 110px); align-items: end;
-  background: var(--blue); color: #fff;
+#certification { padding-top: 0; }
+.certificate {
+  display: grid; grid-template-columns: 1.5fr 1fr; gap: 32px 56px; align-items: center;
+  padding: clamp(26px, 4.4vw, 60px); border-radius: 28px;
+  border: 1px solid #cfd4e0; box-shadow: 0 24px 60px #0d122014;
 }
-.certification h2 { margin-bottom: 22px; font-size: clamp(2.4rem, 5.2vw, 4.3rem); }
-.certification dl { display: flex; flex-wrap: wrap; gap: 20px 48px; margin-top: 40px; }
-.certification dd { font-size: 1.3rem; font-weight: 600; letter-spacing: -0.02em; }
-.certification h3 { font-size: 1.25rem; letter-spacing: -0.02em; margin-bottom: 14px; }
-.certification li { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; padding: 13px 0; font-size: 1.1rem; }
-.certification li b { font-weight: 600; }
-.certification li i { grid-column: 1 / -1; height: 8px; border-radius: 4px; background: #fff; }
+.certificate h3 { font-size: clamp(1.9rem, 3.7vw, 3.1rem); margin: 12px 0 20px; max-width: 22ch; }
+.issued { display: flex; flex-wrap: wrap; gap: 4px 32px; margin-top: 30px; color: var(--soft); }
+.issued b { font-weight: 600; color: var(--ink); }
+.seal { display: block; width: 100%; max-width: 340px; margin-inline: auto; }
+.seal text { font-size: 44px; font-weight: 600; letter-spacing: -0.04em; fill: var(--ink); }
+.seal ellipse { stroke-width: 1.1; }
+@media (prefers-reduced-motion: no-preference) {
+  .seal-lines { animation: turn 80s linear infinite; }
+}
+@keyframes turn { to { transform: rotate(360deg); } }
 
 /* Education */
 .degree {
@@ -163,29 +168,22 @@ h1 span { display: block; color: var(--blue); }
 .score b { display: block; font-size: clamp(3.4rem, 7vw, 5.6rem); font-weight: 600; line-height: 1; letter-spacing: -0.05em; color: var(--blue); }
 
 /* Contact */
-footer { padding-top: 0 !important; padding-bottom: 36px !important; }
-footer h2 { margin-bottom: 12px; }
-.ways { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: clamp(28px, 4vw, 48px); }
-.ways a {
-  position: relative; display: grid; align-content: space-between; min-height: clamp(150px, 16vw, 210px);
-  padding: clamp(20px, 2.6vw, 34px); border-radius: 24px; text-decoration: none; transition: background 0.25s, color 0.25s;
-}
-.ways a:nth-child(1) { background: #d5deff; }
-.ways a:nth-child(2) { background: #c9ecd9; }
-.ways a:nth-child(3) { background: #ffd3d6; }
-.ways a:nth-child(4) { background: #ebecf1; }
-.ways a:hover { background: var(--blue); color: #fff; }
-.ways b { font-size: 1.12rem; font-weight: 550; }
-.ways span { font-size: clamp(1.25rem, 2.7vw, 2.2rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.15; overflow-wrap: anywhere; }
-.ways svg { position: absolute; right: clamp(18px, 2.4vw, 32px); top: clamp(18px, 2.4vw, 32px); transition: translate 0.25s; }
-.ways a:hover svg { translate: 4px -4px; }
-.end { display: flex; flex-wrap: wrap; gap: 4px 24px; justify-content: space-between; margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--soft); }
+footer { padding: clamp(40px, 5vw, 72px) var(--side) 28px; text-align: center; overflow: clip; }
+footer h2 { font-size: clamp(2.5rem, 6.4vw, 5.4rem); margin: 0 auto 22px; max-width: 13ch; }
+footer .summary { margin-inline: auto; }
+footer .links { justify-content: center; margin-top: 36px; }
+footer .links .button { min-height: 58px; padding-inline: 28px; font-size: 1.12rem; }
+.profiles { display: flex; justify-content: center; gap: 12px 32px; margin-top: 22px; }
+.profiles a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; font-weight: 550; }
+.profiles a:hover { color: var(--blue); }
+footer .ribbon { display: block; width: calc(100% + 2 * var(--side)); height: clamp(240px, 26vw, 380px); margin: 12px calc(var(--side) * -1) 0; }
+.end { display: flex; flex-wrap: wrap; gap: 4px 24px; justify-content: space-between; margin-top: 12px; padding-top: 22px; border-top: 1px solid var(--line); color: var(--soft); }
 
 @media (max-width: 960px) {
   header nav { display: none; }
   .hero { flex-direction: column; align-items: stretch; min-height: 0; padding-top: 112px; padding-bottom: 0; }
-  .ribbon { position: static; order: 1; width: calc(100% + 2 * var(--side)); height: clamp(300px, 52vw, 420px); margin: 0 calc(var(--side) * -1); mask-image: none; }
-  .job, .project, .certification { grid-template-columns: 1fr; }
+  .hero .ribbon { position: static; order: 1; width: calc(100% + 2 * var(--side)); height: clamp(300px, 52vw, 420px); margin: 0 calc(var(--side) * -1); mask-image: none; }
+  .job, .project, .certificate { grid-template-columns: 1fr; }
   .project { padding-bottom: 0; }
   .workflow { padding-bottom: 32px; }
   .project-text { padding-right: clamp(26px, 4.4vw, 64px); }
@@ -194,7 +192,7 @@ footer h2 { margin-bottom: 12px; }
   .skills { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 700px) {
-  .diagram, .rules, .ways { grid-template-columns: 1fr; }
+  .diagram, .rules { grid-template-columns: 1fr; }
   .diagram { gap: 30px; margin-top: 32px; }
   .diagram > section { padding: 18px 14px 14px; }
   .diagram > section + section::before { left: 50%; top: -22px; translate: -50% 0; rotate: 135deg; }
@@ -203,8 +201,8 @@ footer h2 { margin-bottom: 12px; }
   h1 { font-size: 12.4vw; }
   .project { border-radius: 22px; margin-inline: -10px; }
   .workflow { padding-inline: 18px; }
-  .ways { gap: 12px; }
-  .ways a { min-height: 124px; }
+  footer .links { flex-direction: column; }
+  .seal { max-width: 230px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
