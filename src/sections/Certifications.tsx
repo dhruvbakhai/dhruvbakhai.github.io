@@ -9,9 +9,9 @@ function Seal({ id, year }: { id: string; year: string }) {
       <svg viewBox="-160 -160 320 320">
         <defs>
           <linearGradient id={id} x1="0" y1="1" x2="1" y2="0">
-            <stop offset="0" stopColor="#12b981" />
-            <stop offset="0.5" stopColor="#1597e5" />
-            <stop offset="1" stopColor="#2146f0" />
+            <stop offset="0" stopColor="#64c768" />
+            <stop offset="0.5" stopColor="#10ae80" />
+            <stop offset="1" stopColor="#087763" />
           </linearGradient>
         </defs>
         <g fill="none" stroke={`url(#${id})`}>

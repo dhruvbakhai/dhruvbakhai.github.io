@@ -43,8 +43,8 @@ out vec4 color;
 
 void main() {
   float position = clamp((place.x + 1.0 - place.y) * 0.5, 0.0, 1.0);
-  vec3 green = vec3(0.071, 0.725, 0.506), sky = vec3(0.082, 0.592, 0.898), blue = vec3(0.129, 0.275, 0.941);
-  vec3 mixed = position < 0.42 ? mix(green, sky, position / 0.42) : mix(sky, blue, (position - 0.42) / 0.58);
+  vec3 light = vec3(0.392, 0.780, 0.408), green = vec3(0.063, 0.682, 0.502), deep = vec3(0.031, 0.467, 0.388);
+  vec3 mixed = position < 0.42 ? mix(light, green, position / 0.42) : mix(green, deep, (position - 0.42) / 0.58);
   float cover = clamp(thickness * 0.5 + 0.5 - abs(edge), 0.0, 1.0);
   float shown = mix(1.0, clamp((place.x - 0.06) / 0.42, 0.0, 1.0), fade);
   float alpha = cover * strength * shown;

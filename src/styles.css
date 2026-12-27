@@ -10,7 +10,7 @@
   --ink: #0d1220;
   --soft: #5a6274;
   --line: #dfe2ea;
-  --blue: #2146f0;
+  --accent: #08775a;
   --side: max(5vw, 20px, calc((100vw - 1240px) / 2));
 }
 
@@ -26,7 +26,7 @@ ol, ul { list-style: none; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
 button { font: inherit; color: inherit; cursor: pointer; }
-:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
 h1, h2, h3 { font-weight: 600; letter-spacing: -0.04em; line-height: 1.05; text-wrap: balance; }
 h2 { font-size: clamp(2.2rem, 4.6vw, 3.6rem); margin-bottom: clamp(30px, 4vw, 56px); }
@@ -41,7 +41,7 @@ h4 { font-size: 1.12rem; font-weight: 600; letter-spacing: -0.01em; }
   font-weight: 550; text-decoration: none; white-space: nowrap;
   transition: background 0.2s, color 0.2s, border-color 0.2s;
 }
-.button:hover { background: var(--blue); border-color: var(--blue); }
+.button:hover { background: var(--accent); border-color: var(--accent); }
 .button.plain { background: transparent; color: inherit; border-color: #b9bfcc; }
 .button.plain:hover { border-color: currentColor; }
 .links { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -57,11 +57,11 @@ header {
 header .name { margin-right: auto; font-weight: 650; font-size: 1.1rem; text-decoration: none; }
 header nav { display: flex; gap: 28px; }
 header nav a { text-decoration: none; padding: 10px 0; }
-header nav a:hover, header nav a[aria-current] { color: var(--blue); }
+header nav a:hover, header nav a[aria-current] { color: var(--accent); }
 .menu-button { display: none; min-height: 44px; padding: 0 16px; border: 1px solid #b9bfcc; border-radius: 12px; background: #fff; font-weight: 550; }
 header::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #fff; border-bottom: 1px solid var(--line); }
 header::after {
-  content: ''; position: absolute; inset: auto 0 0; height: 2px; background: var(--blue);
+  content: ''; position: absolute; inset: auto 0 0; height: 2px; background: var(--accent);
   transform: scaleX(0); transform-origin: left;
 }
 
@@ -87,7 +87,7 @@ header .button { min-height: 44px; padding-inline: 18px; }
 }
 .hero-text { position: relative; }
 h1 { font-size: clamp(2.7rem, 6.2vw, 5.7rem); line-height: 1; letter-spacing: -0.055em; }
-h1 span { display: block; color: var(--blue); }
+h1 span { display: block; color: var(--accent); }
 .hero .summary { margin: 28px 0 34px; max-width: 40ch; }
 .hero .ribbon {
   position: absolute; right: 0; top: 0; width: 62%; height: 100%;
@@ -145,7 +145,7 @@ h1 span { display: block; color: var(--blue); }
 }
 .diagram li[data-result='pass']::before { background: #0b8a5c; border-color: #0b8a5c; }
 .diagram li[data-result='fail']::before { background: #d4213a; border-color: #d4213a; }
-.diagram li[data-now='true'] { background: var(--blue); color: #fff; }
+.diagram li[data-now='true'] { background: var(--ink); color: #fff; }
 .diagram li[data-now='true']::before { border-color: #fff; background: transparent; }
 .diagram li[data-now='true'][data-result='fail'] { background: #d4213a; }
 .run { display: grid; grid-template-columns: 1fr 1.25fr; gap: 28px 56px; align-items: center; margin-top: 34px; }
@@ -165,7 +165,7 @@ h1 span { display: block; color: var(--blue); }
 /* Skills */
 #skills { padding-top: 0; }
 .skills { display: grid; grid-template-columns: repeat(5, 1fr); gap: 40px 28px; padding-top: 30px; border-top: 1px solid var(--line); }
-.skills h3 { font-size: 1.1rem; letter-spacing: -0.01em; color: var(--blue); margin-bottom: 14px; }
+.skills h3 { font-size: 1.1rem; letter-spacing: -0.01em; color: var(--accent); margin-bottom: 14px; }
 .skills li { font-size: clamp(1.15rem, 1.8vw, 1.4rem); line-height: 1.6; letter-spacing: -0.02em; }
 
 /* Certifications */
@@ -196,7 +196,7 @@ h1 span { display: block; color: var(--blue); }
 }
 .degree > div { flex: 1 1 420px; }
 .degree h3 { font-size: clamp(1.6rem, 2.8vw, 2.3rem); margin-bottom: 14px; max-width: 20ch; }
-.score b { display: block; font-size: clamp(3.4rem, 7vw, 5.6rem); font-weight: 600; line-height: 1; letter-spacing: -0.05em; color: var(--blue); }
+.score b { display: block; font-size: clamp(3.4rem, 7vw, 5.6rem); font-weight: 600; line-height: 1; letter-spacing: -0.05em; color: var(--accent); }
 
 /* Contact */
 footer { padding: clamp(40px, 5vw, 72px) var(--side) 28px; text-align: center; overflow: clip; }
@@ -207,7 +207,7 @@ footer .links .button { min-height: 58px; padding-inline: 28px; font-size: 1.12r
 .profiles { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 32px; margin-top: 22px; }
 .profiles a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; font-weight: 550; }
 .profiles button { min-height: 44px; padding: 0; border: 0; background: none; font-weight: 550; }
-.profiles a:hover, .profiles button:hover { color: var(--blue); }
+.profiles a:hover, .profiles button:hover { color: var(--accent); }
 footer .ribbon { display: block; width: calc(100% + 2 * var(--side)); height: clamp(240px, 26vw, 380px); margin: 12px calc(var(--side) * -1) 0; }
 .end { display: flex; flex-wrap: wrap; gap: 4px 24px; justify-content: space-between; margin-top: 12px; padding-top: 22px; border-top: 1px solid var(--line); color: var(--soft); }
 
