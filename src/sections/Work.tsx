@@ -3,8 +3,8 @@ import { work } from '../content'
 export function Work() {
   return (
     <section className="band work" id="work">
-      <h2>Fleets, clinics and loans</h2>
-      <p className="lead">Company projects, so the code is private. These are the parts I can describe.</p>
+      <h2>Selected work</h2>
+      <p className="lead">Three production platforms I helped build. The code belongs to the companies, so it is private.</p>
       {work.map((item) => (
         <article key={item.name}>
           <div>

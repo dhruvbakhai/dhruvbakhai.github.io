@@ -4,7 +4,7 @@ export function Projects() {
       <div className="band tableserve">
         <div className="words">
           <h2>TableServe</h2>
-          <p className="lead">Scan the code on the table, order with your friends, and watch the kitchen cook it.</p>
+          <p className="lead">QR ordering for restaurants, from the first scan to the paid bill.</p>
           <p>
             Guests order from their own phones. The kitchen, the waiters and the bill counter each get a live screen.
             Behind it are GST bills, coupons, refunds and weekly payouts to each branch.
@@ -13,7 +13,7 @@ export function Projects() {
             Money is stored in whole paise, never decimals. Sending the same order twice makes one order. When a
             background job fails, it tries again by itself.
           </p>
-          <p className="small">React, Express, PostgreSQL, Redis, Prisma. The public demo is coming.</p>
+          <p className="small">React, Express, PostgreSQL, Redis, Prisma</p>
         </div>
         <div className="shots">
           <img className="wide" src="./shots/tableserve-kitchen.jpg" width="1280" height="506" alt="TableServe kitchen screen with live orders" loading="lazy" />
@@ -24,10 +24,10 @@ export function Projects() {
       <div className="band devtinder">
         <div className="words">
           <h2>DevTinder</h2>
-          <p className="lead">Swipe, match and connect, for developers.</p>
+          <p className="lead">A matching app for developers.</p>
           <p>
-            A full app from sign-up to match. The login token stays in a cookie that scripts can’t read, and too many
-            wrong passwords block the door for a while.
+            The full flow, from sign-up to match. The login token stays in a cookie that scripts can’t read, and too many
+            failed logins block that address for a while.
           </p>
           <p className="small">React, TypeScript, Express, MongoDB, Docker</p>
           <a className="button" href="https://github.com/dhruvbakhai/devTinder">See the code</a>

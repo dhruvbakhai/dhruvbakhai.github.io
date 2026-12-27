@@ -14,7 +14,7 @@ export function App() {
         <nav aria-label="Sections">
           <a href="#work">Work</a>
           <a href="#workflow">AI workflow</a>
-          <a href="#projects">My projects</a>
+          <a href="#projects">Projects</a>
           <a href="#about">About</a>
         </nav>
         <a className="button" href={`mailto:${contact.email}`}>Email me</a>

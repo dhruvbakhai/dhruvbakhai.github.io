@@ -1,18 +1,18 @@
-// Every box-shaped thing in the city, as plain data. They are all drawn in one go, which keeps
-// the scene fast on phones.
-import { pointAt, directionAt } from './road'
+// Every box-shaped thing in the city, as plain data. They are drawn in two goes, solid and lit,
+// which keeps the scene fast on phones.
+import { directionAt, pointAt } from './road'
 
 export const colors = {
-  ink: '#0c2a1c',
-  sand: '#fff0c9',
-  white: '#fffaf0',
-  green: '#0b7a45',
-  pink: '#e62a6f',
-  yellow: '#ffc91f',
-  teal: '#17a39c',
-  wood: '#7a3f22',
-  brick: '#e8663c',
-  glass: '#1d5c63',
+  ground: '#2a303a',
+  side: '#151920',
+  road: '#13161b',
+  water: '#1d4468',
+  stone: '#5b6472',
+  dark: '#3a424f',
+  roof: '#4a5361',
+  light: '#ffdfae', // lit windows
+  accent: '#7ea6ff',
+  white: '#eef2f8',
 }
 
 export type Block = {
@@ -20,90 +20,84 @@ export type Block = {
   size: [number, number, number]
   color: string
   turn?: number
-  tilt?: number
+  lit?: boolean
 }
 
 const block = (
   x: number, y: number, z: number,
   w: number, h: number, d: number,
-  color: string, turn = 0, tilt = 0,
-): Block => ({ at: [x, y, z], size: [w, h, d], color, turn, tilt })
+  color: string, more: Partial<Block> = {},
+): Block => ({ at: [x, y, z], size: [w, h, d], color, ...more })
 
-// A narrow old-city house with wooden windows and a balcony.
-function polHouse(x: number, z: number, height: number, color: string): Block[] {
-  const front = z + 0.55
-  const floors = Math.floor(height / 0.8)
-  const parts = [
-    block(x, 0, z, 0.96, height, 1.1, color),
-    block(x, height, z, 1.02, 0.1, 1.16, colors.white),
-    block(x, 0, front, 0.3, 0.5, 0.06, colors.wood),
-  ]
-  for (let floor = 1; floor < floors + 1; floor++) {
-    const y = floor * 0.72
-    if (y + 0.4 > height) break
-    parts.push(block(x - 0.24, y, front, 0.22, 0.36, 0.06, colors.wood))
-    parts.push(block(x + 0.24, y, front, 0.22, 0.36, 0.06, colors.wood))
-    if (floor === 1) {
-      parts.push(block(x, y - 0.1, front + 0.13, 0.9, 0.06, 0.28, colors.wood))
-      parts.push(block(x, y + 0.08, front + 0.25, 0.9, 0.05, 0.04, colors.wood))
-    }
-  }
-  return parts
+// Looks random, but gives the same answer every time, so the city is always the same.
+const chance = (seed: number) => {
+  const n = Math.sin(seed * 127.1) * 43758.5
+  return n - Math.floor(n)
 }
 
-function officeTower(x: number, z: number, size: number, floors: number, color: string): Block[] {
-  const height = floors * 0.52 + 0.2
-  const parts = [block(x, 0, z, size, height, size, color)]
+const storey = 0.34
+
+function tower(x: number, z: number, w: number, d: number, floors: number, color = colors.dark): Block[] {
+  const height = floors * storey + 0.25
+  const parts = [
+    block(x, 0, z, w, height, d, color),
+    block(x, height, z, w * 0.94, 0.06, d * 0.94, colors.roof),
+    block(x + w * 0.15, height, z - d * 0.1, w * 0.35, 0.22, d * 0.35, colors.roof),
+  ]
+  const across = Math.round(w / 0.27)
+  const deep = Math.round(d / 0.27)
+
   for (let floor = 0; floor < floors; floor++) {
-    parts.push(block(x, floor * 0.52 + 0.24, z, size + 0.06, 0.26, size + 0.06, colors.glass))
-    for (const side of [-0.25, 0.25]) {
-      parts.push(block(x + side * size, floor * 0.52 + 0.24, z + size / 2 + 0.03, 0.09, 0.26, 0.05, color))
+    const y = 0.2 + floor * storey
+    for (let i = 0; i < across; i++) {
+      const lit = chance(x * 7 + z * 13 + floor * 3.7 + i * 1.3) > 0.45
+      const wx = x - w / 2 + ((i + 0.5) * w) / across
+      parts.push(block(wx, y, z + d / 2, 0.15, 0.18, 0.02, lit ? colors.light : colors.side, { lit }))
+    }
+    // Only the side that faces the middle of the city can be seen.
+    for (let i = 0; i < deep; i++) {
+      const lit = chance(x * 5 + z * 17 + floor * 2.9 + i * 2.1) > 0.55
+      const wz = z - d / 2 + ((i + 0.5) * d) / deep
+      parts.push(block(x - (Math.sign(x) * w) / 2, y, wz, 0.02, 0.18, 0.15, lit ? colors.light : colors.side, { lit }))
     }
   }
-  parts.push(block(x, height, z, size * 0.4, 0.22, size * 0.4, colors.white))
   return parts
 }
 
-// The workshop where the agents work: a long shed with a saw-tooth roof.
-function workshop(x: number, z: number): Block[] {
+// The AI workflow: a data centre with rows of server lights.
+function dataCentre(x: number, z: number): Block[] {
   const parts = [
-    block(x, 0, z, 3, 1.05, 1.7, colors.white),
-    block(x, 0, z + 0.86, 0.8, 0.72, 0.05, colors.green),
-    block(x - 1, 0.32, z + 0.86, 0.6, 0.4, 0.05, colors.glass),
-    block(x + 1, 0.32, z + 0.86, 0.6, 0.4, 0.05, colors.glass),
+    block(x, 0, z, 3, 0.95, 1.7, colors.dark),
+    block(x, 0.95, z, 3.1, 0.07, 1.8, colors.roof),
   ]
-  for (const step of [-1, 0, 1]) {
-    parts.push(block(x + step, 0.92, z, 1.05, 0.14, 1.76, colors.pink, 0, 0.42))
+  for (const step of [-0.95, 0, 0.95]) {
+    parts.push(block(x + step, 1.02, z, 0.62, 0.2, 0.62, colors.stone))
+    parts.push(block(x + step, 1.22, z, 0.4, 0.03, 0.4, colors.side))
+  }
+  for (let i = 0; i < 9; i++) {
+    parts.push(block(x - 1.28 + i * 0.32, 0.14, z + 0.86, 0.2, 0.68, 0.03, colors.side))
+    for (let row = 0; row < 4; row++) {
+      const color = chance(i * 3.1 + row * 7.7) > 0.3 ? colors.accent : colors.white
+      parts.push(block(x - 1.28 + i * 0.32, 0.22 + row * 0.15, z + 0.88, 0.13, 0.035, 0.02, color, { lit: true }))
+    }
   }
   return parts
-}
-
-// A cafe with a striped awning and a big QR board, for the restaurant ordering project.
-function cafe(x: number, z: number): Block[] {
-  const parts = [
-    block(x, 0, z, 1.5, 1.35, 2.6, colors.brick),
-    block(x, 1.35, z, 1.6, 0.12, 2.7, colors.white),
-    block(x + 0.77, 0.15, z, 0.05, 0.75, 1.9, colors.glass),
-  ]
-  for (let i = 0; i < 8; i++) {
-    const color = i % 2 ? colors.white : colors.pink
-    parts.push(block(x + 1.05, 0.98, z - 1.14 + i * 0.325, 0.75, 0.05, 0.325, color, 0, -0.4))
-  }
-  return [...parts, ...qrBoard(x + 1.05, z + 2.3)]
 }
 
 const qrRows = ['111010111', '101001101', '111010111', '000110100', '101101011', '010010110', '111011010', '101000111', '111010101']
 
-function qrBoard(x: number, z: number): Block[] {
-  const cell = 0.13
+// The projects stop: a studio with a lit QR code, for the restaurant ordering project.
+function studio(x: number, z: number): Block[] {
+  const [signX, signZ, cell] = [x + 1.1, z + 2.2, 0.12]
   const parts = [
-    block(x, 0, z, 0.14, 0.4, 0.14, colors.ink),
-    block(x, 0.35, z, 1.4, 1.4, 0.1, colors.white),
+    ...tower(x, z, 1.5, 2.4, 4),
+    block(signX, 0, signZ, 0.1, 0.4, 0.1, colors.stone),
+    block(signX, 0.36, signZ, 1.3, 1.3, 0.1, colors.white, { lit: true }),
   ]
   qrRows.forEach((row, r) => {
     ;[...row].forEach((on, c) => {
       if (on === '1') {
-        parts.push(block(x + (c - 4) * cell, 0.46 + (8 - r) * cell, z + 0.06, cell, cell, 0.02, colors.ink))
+        parts.push(block(signX + (c - 4) * cell, 0.47 + (8 - r) * cell, signZ + 0.06, cell, cell, 0.02, colors.side))
       }
     })
   })
@@ -111,8 +105,8 @@ function qrBoard(x: number, z: number): Block[] {
 }
 
 function gateTop(x: number, z: number): Block[] {
-  const parts = [block(x, 1.9, z, 3.7, 0.14, 0.95, '#d98f3d')]
-  for (let i = 0; i < 9; i++) parts.push(block(x - 1.64 + i * 0.41, 2.04, z, 0.2, 0.18, 0.9, '#f0b35e'))
+  const parts = [block(x, 1.9, z, 3.7, 0.14, 0.95, colors.roof)]
+  for (let i = 0; i < 9; i++) parts.push(block(x - 1.64 + i * 0.41, 2.04, z, 0.2, 0.18, 0.9, colors.stone))
   return parts
 }
 
@@ -120,36 +114,48 @@ function roadDashes(): Block[] {
   return Array.from({ length: 34 }, (_, i) => {
     const { x, z } = pointAt(i / 34)
     const way = directionAt(i / 34)
-    return block(x, 0.035, z, 0.4, 0.015, 0.06, colors.sand, Math.atan2(-way.z, way.x))
+    return block(x, 0.03, z, 0.4, 0.01, 0.045, '#7d8796', { turn: Math.atan2(-way.z, way.x), lit: true })
   })
 }
 
 function bridges(): Block[] {
   return [4.4, -4.4].flatMap((z) => [
-    block(0, -0.25, z, 3.2, 0.24, 1.7, colors.white),
-    block(0, 0, z + 0.8, 3.2, 0.16, 0.07, colors.white),
-    block(0, 0, z - 0.8, 3.2, 0.16, 0.07, colors.white),
-    block(0, -0.9, z, 0.3, 0.7, 1.4, colors.white),
+    block(0, -0.25, z, 3.2, 0.24, 1.7, colors.stone),
+    block(0, 0, z + 0.8, 3.2, 0.16, 0.07, colors.stone),
+    block(0, 0, z - 0.8, 3.2, 0.16, 0.07, colors.stone),
+    block(0, -0.9, z, 0.3, 0.7, 1.4, colors.stone),
   ])
 }
 
 export const blocks: Block[] = [
   ...roadDashes(),
   ...bridges(),
-  ...officeTower(8.6, -0.4, 1.5, 7, colors.white),
-  ...officeTower(8.5, 1.9, 1.3, 4, colors.pink),
-  ...polHouse(1.98, -1.3, 1.9, '#f7a8bd'),
-  ...polHouse(2.98, -1.3, 2.6, colors.white),
-  ...polHouse(3.98, -1.3, 2.1, colors.teal),
-  ...polHouse(2.4, 1, 1.5, colors.brick),
-  ...polHouse(3.4, 1, 1.85, '#f7a8bd'),
-  ...workshop(-3.35, 0.7),
-  ...cafe(-8.5, -1.1),
+  ...tower(8.7, -1.2, 1.5, 1.5, 12),
+  ...tower(8.5, 0.9, 1.3, 1.3, 8, '#465061'),
+  ...tower(8.9, 2.7, 1.2, 1.2, 5),
+  ...tower(2.1, -1.5, 0.95, 1.1, 6),
+  ...tower(3.25, -1.6, 1.05, 1.1, 9, '#465061'),
+  ...tower(4.35, -1.3, 0.85, 1, 5),
+  ...tower(2.4, 0.9, 1, 1, 4, '#465061'),
+  ...tower(3.7, 1, 1.1, 0.95, 5),
+  ...tower(-2.4, -1.9, 1, 0.9, 5),
+  ...tower(-3.7, -1.9, 1.1, 0.9, 7, '#465061'),
+  ...tower(-8.7, -4.3, 1.2, 1.2, 6, '#465061'),
+  ...tower(-6.9, -6.2, 1.1, 1, 4),
+  ...tower(8.3, -4.7, 1.2, 1.2, 6),
+  ...tower(2.4, -6.3, 1, 1, 4, '#465061'),
+  ...dataCentre(-3.35, 0.7),
+  ...studio(-8.6, -1.1),
   ...gateTop(-3.6, -6.1),
 ]
 
 export const trees: [number, number, number][] = [
-  [9, 4, 1], [7.6, 5.3, 0.8], [4.6, 6.4, 1], [2.2, 6.5, 0.8], [-2, 6.5, 0.9], [-4.4, 6.4, 1.1],
-  [-7, 5.6, 0.9], [-9, 3.6, 1.1], [-9, -4.4, 1], [-6.9, -5.8, 1.1], [2.2, -6.6, 1], [8.4, -4.6, 1.1],
-  [7.2, -6, 0.8], [-1.9, -1.5, 0.8], [-3.2, -2.1, 1], [4.4, 0.8, 0.8], [1.9, -3, 0.7],
+  [9, 4.8, 0.8], [7.6, 5.7, 0.7], [4.6, 6.5, 0.8], [2.2, 6.5, 0.7], [-2, 6.5, 0.75], [-4.4, 6.5, 0.85],
+  [-7, 5.8, 0.75], [-9, 4.1, 0.85], [-8.2, 2.9, 0.6], [6.9, -6.3, 0.75], [-1.8, 1.6, 0.55], [4.6, 0, 0.5],
 ]
+
+// Street lamps stand along the outside of the road.
+export const lamps = Array.from({ length: 16 }, (_, i) => {
+  const angle = ((i + 0.5) / 16) * Math.PI * 2
+  return { x: 7.05 * Math.cos(angle), z: 5.25 * Math.sin(angle) }
+}).filter(({ x }) => Math.abs(x) > 1.6)

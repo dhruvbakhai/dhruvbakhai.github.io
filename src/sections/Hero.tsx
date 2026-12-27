@@ -1,6 +1,5 @@
 import { Component, lazy, type ReactNode, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { type StopId, stops } from '../content'
-import { honk } from '../horn'
 import type { Drive } from '../scene/City'
 
 // The 3D code is large, so it loads after the words are on the screen.
@@ -71,8 +70,8 @@ export function Hero() {
   return (
     <section className="hero" id="top" ref={hero}>
       <div className="intro">
-        <h1>I’m Dhruv. I build the frontend, and enough backend to ship it.</h1>
-        <p>Software engineer in Ahmedabad, 4+ years in. React, Next.js, Vue and Nuxt, with Node.js behind them.</p>
+        <h1>Full stack developer building web products end to end</h1>
+        <p>I’m Dhruv Bakhai, from Ahmedabad. 4+ years of experience, with React, Next.js, Vue and Node.js.</p>
       </div>
 
       <CityGuard>
@@ -89,13 +88,12 @@ export function Hero() {
           <button aria-label="Hold to drive right" onPointerDown={() => hold(-1)}>
             <Arrow right />
           </button>
-          <button className="horn" onClick={honk}>Horn</button>
         </div>
         <p aria-live="polite">
           <b>{stop.name}</b>
           <span>{stop.line}</span>
         </p>
-        <a className="button" href={`#${stop.id}`}>Get off here</a>
+        <a className="button" href={`#${stop.id}`}>View section</a>
       </div>
     </section>
   )

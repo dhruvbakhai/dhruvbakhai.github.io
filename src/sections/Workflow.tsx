@@ -27,10 +27,10 @@ export function Workflow() {
 
   return (
     <section className="band workflow" id="workflow">
-      <h2>The agent that writes the code never reviews it</h2>
+      <h2>AI agents that check each other’s work</h2>
       <p className="lead">
         I helped build a ticket-to-pull-request workflow with Claude for an app that many companies share. Each agent
-        starts fresh and reads the real code, so it has no reason to be kind. Pick a ticket and watch where it goes.
+        starts with fresh context, and the agent that writes the code never reviews it. Pick a ticket to follow it.
       </p>
 
       <div className="tickets" role="group" aria-label="Pick a ticket">

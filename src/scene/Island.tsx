@@ -1,7 +1,8 @@
 import { useFrame } from '@react-three/fiber'
 import { useLayoutEffect, useMemo, useRef } from 'react'
-import { type BufferGeometry, Color, type Group, type InstancedMesh, Object3D, Path, Shape } from 'three'
-import { blocks, colors, trees } from './blocks'
+import { Color, type Group, type InstancedMesh, type Mesh, type MeshBasicMaterial, Object3D, Path, Shape } from 'three'
+import { blocks, colors, lamps, trees } from './blocks'
+import { Glow } from './Glow'
 import { road } from './road'
 
 const flat = [-Math.PI / 2, 0, 0] as const
@@ -30,7 +31,7 @@ function roadShape() {
   return s
 }
 
-// A sandstone gate with three arches, after the Teen Darwaza in the old city.
+// A stone gate with three arches, after the Teen Darwaza in the old city.
 function gateShape() {
   const s = new Shape()
   s.moveTo(-1.8, 0)
@@ -51,13 +52,14 @@ function gateShape() {
   return s
 }
 
-function Blocks() {
+function Blocks({ lit }: { lit: boolean }) {
   const mesh = useRef<InstancedMesh>(null)
+  const mine = useMemo(() => blocks.filter((block) => Boolean(block.lit) === lit), [lit])
   useLayoutEffect(() => {
     const thing = new Object3D()
-    blocks.forEach(({ at, size, color, turn = 0, tilt = 0 }, i) => {
+    mine.forEach(({ at, size, color, turn = 0 }, i) => {
       thing.position.set(at[0], at[1] + size[1] / 2, at[2])
-      thing.rotation.set(0, turn, tilt)
+      thing.rotation.y = turn
       thing.scale.set(...size)
       thing.updateMatrix()
       mesh.current!.setMatrixAt(i, thing.matrix)
@@ -65,103 +67,94 @@ function Blocks() {
     })
     mesh.current!.instanceMatrix.needsUpdate = true
     mesh.current!.instanceColor!.needsUpdate = true
-  }, [])
+  }, [mine])
   return (
-    <instancedMesh ref={mesh} args={[undefined, undefined, blocks.length]} castShadow receiveShadow frustumCulled={false}>
+    <instancedMesh ref={mesh} args={[undefined, undefined, mine.length]} castShadow={!lit} receiveShadow={!lit} frustumCulled={false}>
       <boxGeometry />
-      <meshStandardMaterial roughness={0.8} />
+      {lit ? <meshBasicMaterial /> : <meshStandardMaterial roughness={0.75} />}
     </instancedMesh>
   )
 }
 
 function Trees() {
-  const leaves = useRef<InstancedMesh<BufferGeometry>>(null)
-  const trunks = useRef<InstancedMesh<BufferGeometry>>(null)
-  useLayoutEffect(() => {
-    const thing = new Object3D()
-    trees.forEach(([x, z, size], i) => {
-      thing.position.set(x, 0.3 * size, z)
-      thing.scale.setScalar(size)
-      thing.updateMatrix()
-      trunks.current!.setMatrixAt(i, thing.matrix)
-      thing.position.y = 1.05 * size
-      thing.rotation.y = i
-      thing.updateMatrix()
-      leaves.current!.setMatrixAt(i, thing.matrix)
-      thing.rotation.y = 0
-      leaves.current!.setColorAt(i, new Color(i % 3 ? '#1f9a58' : '#7cb83a'))
-    })
-    trunks.current!.instanceMatrix.needsUpdate = true
-    leaves.current!.instanceMatrix.needsUpdate = true
-  }, [])
-  return (
-    <>
-      <instancedMesh ref={trunks} args={[undefined, undefined, trees.length]} castShadow frustumCulled={false}>
-        <cylinderGeometry args={[0.07, 0.1, 0.7, 8]} />
-        <meshStandardMaterial color={colors.wood} />
-      </instancedMesh>
-      <instancedMesh ref={leaves} args={[undefined, undefined, trees.length]} castShadow receiveShadow frustumCulled={false}>
-        <icosahedronGeometry args={[0.62, 1]} />
-        <meshStandardMaterial flatShading roughness={0.9} />
-      </instancedMesh>
-    </>
-  )
+  return trees.map(([x, z, size]) => (
+    <mesh key={`${x}${z}`} position={[x, 0.75 * size, z]} scale={size} castShadow>
+      <coneGeometry args={[0.45, 1.5, 7]} />
+      <meshStandardMaterial color="#35524c" flatShading roughness={0.9} />
+    </mesh>
+  ))
 }
 
-// The steel bows of Ellis Bridge.
+function Lamps() {
+  return lamps.map(({ x, z }) => (
+    <group key={`${x}${z}`} position={[x, 0, z]}>
+      <mesh position={[0, 0.45, 0]}>
+        <cylinderGeometry args={[0.02, 0.03, 0.9, 6]} />
+        <meshStandardMaterial color={colors.stone} />
+      </mesh>
+      <mesh position={[0, 0.92, 0]}>
+        <sphereGeometry args={[0.06, 10, 8]} />
+        <meshBasicMaterial color={colors.light} />
+      </mesh>
+      <Glow at={[0, 0.045, 0]} size={[2.5, 2.5]} color={colors.light} strength={0.42} />
+    </group>
+  ))
+}
+
+// The bows of Ellis Bridge.
 function BridgeArches() {
   return [3.6, 5.2].flatMap((z) =>
     [-0.78, 0.78].map((x) => (
-      <mesh key={`${x}${z}`} position={[x, 0.1, z]} scale={[1, 1.05, 1]} castShadow>
-        <torusGeometry args={[0.76, 0.055, 8, 28, Math.PI]} />
-        <meshStandardMaterial color={colors.pink} />
+      <mesh key={`${x}${z}`} position={[x, 0.1, z]} castShadow>
+        <torusGeometry args={[0.76, 0.045, 8, 28, Math.PI]} />
+        <meshStandardMaterial color="#aeb9c9" />
       </mesh>
     )),
   )
 }
 
-function PostBox() {
+// The contact stop: a radio mast that sends out a signal.
+function RadioMast() {
+  const rings = useRef<Group>(null)
+  useFrame(({ clock }) => {
+    rings.current!.children.forEach((ring, i) => {
+      const age = (clock.elapsedTime * 0.35 + i / 3) % 1
+      ring.scale.setScalar(0.2 + age * 1.1)
+      ;((ring as Mesh).material as MeshBasicMaterial).opacity = (1 - age) * 0.8
+    })
+  })
   return (
-    <group position={[5.6, 0, -6.1]}>
-      <mesh castShadow position={[0, 0.15, 0]}>
-        <cylinderGeometry args={[0.62, 0.62, 0.3, 28]} />
-        <meshStandardMaterial color={colors.ink} />
+    <group position={[5.4, 0, -6.1]}>
+      <mesh castShadow position={[0, 0.2, 0]}>
+        <boxGeometry args={[1.3, 0.4, 1.1]} />
+        <meshStandardMaterial color={colors.dark} />
       </mesh>
-      <mesh castShadow position={[0, 1.1, 0]}>
-        <cylinderGeometry args={[0.52, 0.52, 1.7, 28]} />
-        <meshStandardMaterial color="#e0262b" roughness={0.45} />
-      </mesh>
-      <mesh castShadow position={[0, 1.95, 0]} scale={[1, 0.5, 1]}>
-        <sphereGeometry args={[0.64, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2]} />
-        <meshStandardMaterial color="#e0262b" roughness={0.45} />
-      </mesh>
-      <mesh position={[0, 1.6, 0.5]}>
-        <boxGeometry args={[0.55, 0.1, 0.1]} />
-        <meshStandardMaterial color={colors.ink} />
-      </mesh>
-      <mesh position={[0, 1.05, 0.5]}>
-        <boxGeometry args={[0.45, 0.5, 0.06]} />
-        <meshStandardMaterial color={colors.white} />
-      </mesh>
-    </group>
-  )
-}
-
-function WorkshopGear() {
-  const gear = useRef<Group>(null)
-  useFrame((_, delta) => (gear.current!.rotation.z += Math.min(delta, 0.1) * 0.5))
-  return (
-    <group ref={gear} position={[-3.35, 2.15, 0.7]}>
-      <mesh castShadow>
-        <torusGeometry args={[0.4, 0.15, 10, 28]} />
-        <meshStandardMaterial color={colors.green} />
-      </mesh>
-      {Array.from({ length: 8 }, (_, i) => (
-        <mesh key={i} castShadow rotation={[0, 0, (i * Math.PI) / 4]}>
-          <boxGeometry args={[1.32, 0.17, 0.2]} />
-          <meshStandardMaterial color={colors.green} />
+      {[0, 1, 2, 3].map((leg) => (
+        <group key={leg} rotation={[0, (leg * Math.PI) / 2 + Math.PI / 4, 0]}>
+          <mesh castShadow position={[0.2, 1.4, 0]} rotation={[0, 0, 0.17]}>
+            <cylinderGeometry args={[0.03, 0.04, 2.3, 6]} />
+            <meshStandardMaterial color="#aeb9c9" />
+          </mesh>
+        </group>
+      ))}
+      {[0.8, 1.3, 1.8].map((y, i) => (
+        <mesh key={y} position={[0, y, 0]}>
+          <boxGeometry args={[0.46 - i * 0.12, 0.04, 0.46 - i * 0.12]} />
+          <meshStandardMaterial color="#aeb9c9" />
         </mesh>
-      )).slice(0, 4)}
+      ))}
+      <mesh position={[0, 2.65, 0]}>
+        <sphereGeometry args={[0.1, 16, 12]} />
+        <meshBasicMaterial color={colors.accent} />
+      </mesh>
+      <group ref={rings} position={[0, 2.65, 0]}>
+        {[0, 1, 2].map((i) => (
+          <mesh key={i}>
+            <torusGeometry args={[0.8, 0.018, 6, 48]} />
+            <meshBasicMaterial color={colors.accent} transparent />
+          </mesh>
+        ))}
+      </group>
     </group>
   )
 }
@@ -176,27 +169,30 @@ export function Island() {
       {[shapes.left, shapes.right].map((shape, i) => (
         <mesh key={i} rotation={flat} position={[0, -1.3, 0]} receiveShadow>
           <extrudeGeometry args={[shape, { depth: 1.3, bevelEnabled: false, curveSegments: 20 }]} />
-          <meshStandardMaterial attach="material-0" color={colors.sand} />
-          <meshStandardMaterial attach="material-1" color="#ea9a1a" />
+          <meshStandardMaterial attach="material-0" color={colors.ground} />
+          <meshStandardMaterial attach="material-1" color={colors.side} />
         </mesh>
       ))}
       <mesh position={[0, -0.85, 0]} receiveShadow>
         <boxGeometry args={[2.62, 0.7, 14.9]} />
-        <meshStandardMaterial color={colors.teal} roughness={0.35} />
+        <meshStandardMaterial color={colors.water} roughness={0.25} />
       </mesh>
       <mesh rotation={flat} position={[0, 0.02, 0]} receiveShadow>
         <shapeGeometry args={[shapes.road, 80]} />
-        <meshStandardMaterial color="#29473a" />
+        <meshStandardMaterial color={colors.road} />
       </mesh>
       <mesh position={[-3.6, 0, -6.5]} castShadow receiveShadow>
         <extrudeGeometry args={[shapes.gate, { depth: 0.8, bevelEnabled: false }]} />
-        <meshStandardMaterial color="#f0b35e" />
+        <meshStandardMaterial color={colors.stone} />
       </mesh>
-      <Blocks />
+      <Glow at={[-3.6, 0.03, -5.6]} size={[5, 3]} color={colors.light} strength={0.5} />
+      <Glow at={[-3.35, 0.03, 1.9]} size={[4.4, 1.8]} color={colors.accent} strength={0.6} />
+      <Blocks lit={false} />
+      <Blocks lit />
       <Trees />
+      <Lamps />
       <BridgeArches />
-      <PostBox />
-      <WorkshopGear />
+      <RadioMast />
     </>
   )
 }

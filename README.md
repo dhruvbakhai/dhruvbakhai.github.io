@@ -1,9 +1,9 @@
 # Portfolio
 
-Dhruv Bakhai's personal site. You drive an auto-rickshaw through a small 3D Ahmedabad to find the work.
+Dhruv Bakhai's personal site. You drive through a small 3D city at night to find the work.
 
 Built with React, TypeScript, Three.js (React Three Fiber) and Vite. There are no 3D model files: every
-building, kite and rickshaw is drawn with code.
+building is drawn with code.
 
 ## Run it
 

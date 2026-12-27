@@ -2,9 +2,8 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { type RefObject, useEffect, useRef, useState } from 'react'
 import { type Group, MathUtils, type PerspectiveCamera, Vector3 } from 'three'
 import { type StopId, stops } from '../content'
+import { Car } from './Car'
 import { Island } from './Island'
-import { Kites } from './Kites'
-import { Rickshaw } from './Rickshaw'
 import { directionAt, pointAt, shortestWay, wrap } from './road'
 
 // What the driver wants. It changes many times a second, so it lives in a ref and not in state.
@@ -36,7 +35,7 @@ function wantedSpeed(drive: Drive) {
   return drive.cruising ? cruiseSpeed : 0
 }
 
-function DrivenRickshaw({ drive, active, onStop }: Pick<Props, 'drive' | 'active' | 'onStop'>) {
+function DrivenCar({ drive, active, onStop }: Pick<Props, 'drive' | 'active' | 'onStop'>) {
   const car = useRef<Group>(null)
   const facing = useRef(-1)
 
@@ -59,12 +58,12 @@ function DrivenRickshaw({ drive, active, onStop }: Pick<Props, 'drive' | 'active
 
   return (
     <group ref={car}>
-      <Rickshaw />
+      <Car />
     </group>
   )
 }
 
-// Shows the whole island on wide screens. On narrow ones it comes closer and follows the rickshaw.
+// Shows the whole island on wide screens. On narrow ones it comes closer and follows the car.
 function Camera({ drive }: Pick<Props, 'drive'>) {
   const size = useThree((state) => state.size)
   const look = useRef({ x: 0, z: 0, sway: 0 })
@@ -103,11 +102,11 @@ function Camera({ drive }: Pick<Props, 'drive'>) {
 }
 
 const signPlaces: Record<StopId, Vector3> = {
-  work: new Vector3(8.5, 4.7, 0.6),
-  workflow: new Vector3(-3.35, 3.2, 0.7),
-  projects: new Vector3(-8.5, 2.3, -1),
-  about: new Vector3(-3.6, 3.1, -6.1),
-  contact: new Vector3(5.6, 3.1, -6.1),
+  work: new Vector3(8.7, 5.1, -1.2),
+  workflow: new Vector3(-3.35, 1.9, 0.7),
+  projects: new Vector3(-8.6, 2.5, -1),
+  about: new Vector3(-3.6, 3.2, -6.1),
+  contact: new Vector3(5.4, 4, -6.1),
 }
 
 // Keeps each sign above its building, and hides the signs that don't fit on the screen.
@@ -151,11 +150,12 @@ export default function City({ drive, active, onStop, onGo }: Props) {
         frameloop={onScreen ? 'always' : 'never'}
         camera={{ fov: 26, near: 1, far: 260 }}
       >
-        <hemisphereLight args={['#fff8e6', '#f0b04a', 1.9]} />
+        <hemisphereLight args={['#b9cdf5', '#2b3240', 1.7]} />
         <directionalLight
           castShadow
           position={[-9, 15, 8]}
-          intensity={2.1}
+          color="#c9d8ff"
+          intensity={1.7}
           shadow-mapSize={[2048, 2048]}
           shadow-normalBias={0.04}
           shadow-camera-left={-13}
@@ -164,8 +164,7 @@ export default function City({ drive, active, onStop, onGo }: Props) {
           shadow-camera-bottom={-12}
         />
         <Island />
-        <Kites />
-        <DrivenRickshaw drive={drive} active={active} onStop={onStop} />
+        <DrivenCar drive={drive} active={active} onStop={onStop} />
         <Camera drive={drive} />
         <MoveSigns signs={signs} />
       </Canvas>

@@ -3,14 +3,14 @@ import { jobs, skills } from '../content'
 export function About() {
   return (
     <section className="band about" id="about">
-      <h2>I started in DevOps, so I care what happens after the merge</h2>
+      <h2>From DevOps to full stack</h2>
       <div className="columns">
         <div>
           <p>
-            My first job was building the pipelines that ship other people’s code. Then I moved to the frontend and
-            stayed. I like screens with a lot going on: tables, roles, live numbers, forms that never seem to end.
+            I started in DevOps, building CI/CD pipelines and containers. Since 2023 I have built web products:
+            interfaces in React and Vue, and the APIs behind them in Node.js.
           </p>
-          <p>I have also led a team for a while, interviewed candidates and trained juniors.</p>
+          <p>I have also led a team for a period, interviewed candidates and trained junior developers.</p>
           <dl>
             {skills.map((skill) => (
               <div key={skill.name}>
