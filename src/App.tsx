@@ -1,4 +1,6 @@
-import { Certification } from './sections/Certification'
+import { Header } from './Header'
+import { Ai } from './sections/Ai'
+import { Certifications } from './sections/Certifications'
 import { Contact } from './sections/Contact'
 import { Education } from './sections/Education'
 import { Experience } from './sections/Experience'
@@ -9,23 +11,14 @@ import { Skills } from './sections/Skills'
 export function App() {
   return (
     <>
-      <header>
-        <a className="name" href="#top">Dhruv Bakhai</a>
-        <nav aria-label="Sections">
-          <a href="#experience">Experience</a>
-          <a href="#projects">Projects</a>
-          <a href="#workflow">AI workflow</a>
-          <a href="#skills">Skills</a>
-          <a href="#certification">Certification</a>
-        </nav>
-        <a className="button" href="#contact">Contact me</a>
-      </header>
+      <Header />
       <main>
         <Hero />
         <Experience />
+        <Ai />
         <Projects />
         <Skills />
-        <Certification />
+        <Certifications />
         <Education />
         <Contact />
       </main>

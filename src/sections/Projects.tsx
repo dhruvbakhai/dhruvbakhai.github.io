@@ -1,6 +1,5 @@
 import { projects } from '../content'
 import { Tools } from '../Tools'
-import { Workflow } from './Workflow'
 
 export function Projects() {
   return (
@@ -18,12 +17,11 @@ export function Projects() {
             {project.code && <a className="button" href={project.code}>View the code</a>}
           </div>
           <div className="shots">
-            <img className="wide" {...project.wide} loading="lazy" />
-            <img className="phone" {...project.phone} loading="lazy" />
+            <img className="wide" {...project.wide} loading="lazy" decoding="async" />
+            <img className="phone" {...project.phone} loading="lazy" decoding="async" />
           </div>
         </article>
       ))}
-      <Workflow />
     </section>
   )
 }

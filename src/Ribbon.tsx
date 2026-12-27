@@ -1,36 +1,66 @@
 import { useEffect, useRef } from 'react'
 
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-const points = 110
+const points = 140
 
+// The graphics card works out every point, so the page itself has almost nothing to do.
 // A ribbon made of thin lines. It bends along its length and slowly twists, so its sides cross.
-function drawRibbon(paint: CanvasRenderingContext2D, width: number, height: number, time: number, lean: number) {
-  const lines = width < 600 ? 34 : 58
-  const color = paint.createLinearGradient(0, height, width, 0)
-  color.addColorStop(0, '#12b981')
-  color.addColorStop(0.42, '#1597e5')
-  color.addColorStop(1, '#2146f0')
+const placePoints = `#version 300 es
+uniform vec2 size;
+uniform float time, lean, lines, thickness;
+out float edge, strength;
+out vec2 place;
 
-  paint.clearRect(0, 0, width, height)
-  paint.strokeStyle = color
-  paint.lineWidth = 1.3
+vec2 pointAt(float along, float across) {
+  float twist = along * 5.2 + time * 0.35 + lean;
+  float middle = 0.56 + 0.15 * sin(along * 4.4 + time * 0.22 + 2.4);
+  float halfWidth = 0.24 + 0.05 * sin(along * 3.0 - time * 0.18);
+  return size * vec2(
+    along * 1.16 - 0.08 + across * halfWidth * 0.34 * sin(twist),
+    middle + across * halfWidth * cos(twist)
+  );
+}
 
-  for (let line = 0; line < lines; line++) {
-    const across = (line / (lines - 1)) * 2 - 1 // -1 is one edge of the ribbon, 1 is the other
-    paint.globalAlpha = 0.28 + 0.6 * Math.abs(across) ** 2
-    paint.beginPath()
-    for (let point = 0; point <= points; point++) {
-      const along = point / points
-      const twist = along * 5.2 + time * 0.35 + lean
-      const middle = 0.56 + 0.15 * Math.sin(along * 4.4 + time * 0.22 + 2.4)
-      const half = 0.24 + 0.05 * Math.sin(along * 3 - time * 0.18)
-      const x = (along * 1.16 - 0.08 + across * half * 0.34 * Math.sin(twist)) * width
-      const y = (middle + across * half * Math.cos(twist)) * height
-      if (point === 0) paint.moveTo(x, y)
-      else paint.lineTo(x, y)
-    }
-    paint.stroke()
+void main() {
+  float along = float(gl_VertexID / 2) / ${points}.0;
+  float across = float(gl_InstanceID) / (lines - 1.0) * 2.0 - 1.0; // -1 and 1 are the ribbon's edges
+  vec2 here = pointAt(along, across);
+  vec2 direction = normalize(pointAt(along + 0.002, across) - here);
+  float side = float(gl_VertexID % 2) * 2.0 - 1.0;
+  edge = side * (thickness * 0.5 + 1.0);
+  here += vec2(-direction.y, direction.x) * edge;
+  strength = 0.28 + 0.6 * across * across;
+  place = here / size;
+  gl_Position = vec4(place.x * 2.0 - 1.0, 1.0 - place.y * 2.0, 0.0, 1.0);
+}`
+
+const colorPoints = `#version 300 es
+precision highp float;
+uniform float thickness, fade;
+in float edge, strength;
+in vec2 place;
+out vec4 color;
+
+void main() {
+  float position = clamp((place.x + 1.0 - place.y) * 0.5, 0.0, 1.0);
+  vec3 green = vec3(0.071, 0.725, 0.506), sky = vec3(0.082, 0.592, 0.898), blue = vec3(0.129, 0.275, 0.941);
+  vec3 mixed = position < 0.42 ? mix(green, sky, position / 0.42) : mix(sky, blue, (position - 0.42) / 0.58);
+  float cover = clamp(thickness * 0.5 + 0.5 - abs(edge), 0.0, 1.0);
+  float shown = mix(1.0, clamp((place.x - 0.06) / 0.42, 0.0, 1.0), fade);
+  float alpha = cover * strength * shown;
+  color = vec4(mixed * alpha, alpha);
+}`
+
+function createProgram(gl: WebGL2RenderingContext) {
+  const program = gl.createProgram()
+  for (const [type, source] of [[gl.VERTEX_SHADER, placePoints], [gl.FRAGMENT_SHADER, colorPoints]] as const) {
+    const shader = gl.createShader(type)!
+    gl.shaderSource(shader, source)
+    gl.compileShader(shader)
+    gl.attachShader(program, shader)
   }
+  gl.linkProgram(program)
+  return program
 }
 
 export function Ribbon() {
@@ -38,33 +68,71 @@ export function Ribbon() {
 
   useEffect(() => {
     const canvas = canvasRef.current!
-    const paint = canvas.getContext('2d')!
+    // Without a real graphics card the ribbon is a still picture, because moving it would slow the page.
+    const fast = canvas.getContext('webgl2', { antialias: false, failIfMajorPerformanceCaveat: true })
+    const gl = fast ?? canvas.getContext('webgl2', { antialias: false })
+    if (!gl) return
+    let moves = fast !== null && !calm
+
+    const program = createProgram(gl)
+    gl.useProgram(program)
+    gl.enable(gl.BLEND)
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
+    const set = (name: string, value: number) => gl.uniform1f(gl.getUniformLocation(program, name), value)
+    const timeSpot = gl.getUniformLocation(program, 'time')
+    const leanSpot = gl.getUniformLocation(program, 'lean')
+
     const sharpness = Math.min(window.devicePixelRatio, 2)
+    let lines = 58
     let frame = 0
+    let time = 0
+    let last = 0
+    let slowFrames = 0
     let lean = 0
     let wantedLean = 0
 
-    function draw(milliseconds: number) {
-      lean += (wantedLean - lean) * 0.04
-      paint.setTransform(sharpness, 0, 0, sharpness, 0, 0)
-      drawRibbon(paint, canvas.clientWidth, canvas.clientHeight, milliseconds / 1000, lean)
+    function draw() {
+      gl!.uniform1f(timeSpot, time)
+      gl!.uniform1f(leanSpot, lean)
+      gl!.clear(gl!.COLOR_BUFFER_BIT)
+      gl!.drawArraysInstanced(gl!.TRIANGLE_STRIP, 0, (points + 1) * 2, lines)
     }
-    function loop(milliseconds: number) {
-      draw(milliseconds)
+
+    function loop(now: number) {
+      const passed = now - last
+      last = now
+      // If this device can't keep up, the ribbon stops and the page stays smooth.
+      slowFrames = passed > 30 ? slowFrames + 1 : Math.max(0, slowFrames - 0.25)
+      if (slowFrames > 25) {
+        moves = false
+        return
+      }
+      time += Math.min(passed, 50) / 1000
+      lean += (wantedLean - lean) * (1 - Math.exp(-passed / 400))
+      draw()
       frame = requestAnimationFrame(loop)
     }
 
     const resizer = new ResizeObserver(() => {
-      canvas.width = canvas.clientWidth * sharpness
+      const width = canvas.clientWidth
+      canvas.width = width * sharpness
       canvas.height = canvas.clientHeight * sharpness
-      draw(calm ? 0 : performance.now())
+      lines = width < 600 ? 34 : 58
+      gl.viewport(0, 0, canvas.width, canvas.height)
+      gl.uniform2f(gl.getUniformLocation(program, 'size'), canvas.width, canvas.height)
+      set('lines', lines)
+      set('thickness', 1.3 * sharpness)
+      set('fade', width < document.body.clientWidth ? 1 : 0) // next to the text it fades out
+      draw()
     })
     resizer.observe(canvas)
 
-    // Stops drawing when the first screen is scrolled away, to save battery.
+    // Moves only while it is on the screen.
     const watcher = new IntersectionObserver(([entry]) => {
       cancelAnimationFrame(frame)
-      if (entry.isIntersecting && !calm) frame = requestAnimationFrame(loop)
+      if (!entry.isIntersecting || !moves) return
+      last = performance.now()
+      frame = requestAnimationFrame(loop)
     })
     watcher.observe(canvas)
 
@@ -72,7 +140,7 @@ export function Ribbon() {
     const onMove = (event: PointerEvent) => {
       wantedLean = (event.clientX / window.innerWidth - 0.5) * 1.4
     }
-    window.addEventListener('pointermove', onMove)
+    window.addEventListener('pointermove', onMove, { passive: true })
 
     return () => {
       cancelAnimationFrame(frame)

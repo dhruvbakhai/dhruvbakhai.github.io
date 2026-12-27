@@ -72,3 +72,12 @@ export const example: Failure = {
   times: 1,
   note: 'One company could read another’s data. Back to the code.',
 }
+
+export const ticket = {
+  title: 'Download an invoice as a PDF',
+  checks: [
+    'A user can download their own company’s invoice.',
+    'Another company’s invoice is refused.',
+    'The mobile app opens the same file.',
+  ],
+}

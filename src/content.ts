@@ -85,14 +85,33 @@ export const skills = [
   { name: 'Frontend', list: ['React', 'Next.js', 'Vue', 'Nuxt', 'TypeScript', 'Redux Toolkit', 'TanStack Query'] },
   { name: 'Backend', list: ['Node.js', 'Express', 'NestJS', 'REST APIs', 'WebSockets'] },
   { name: 'Data', list: ['PostgreSQL', 'MongoDB', 'Redis', 'Prisma', 'Mongoose'] },
+  { name: 'AI', list: ['Claude', 'AI agents', 'Multi-agent workflows', 'AI code review'] },
   { name: 'Delivery', list: ['Docker', 'AWS', 'GitLab CI', 'GitHub Actions', 'Jenkins', 'Cypress', 'Jest'] },
 ]
 
-export const certificate = {
-  exam: 'SAA-C03',
-  issued: 'March 2023',
-  text: 'Covers designing cloud systems that are secure, stay up when something fails, perform well and keep costs under control.',
-}
+export const certificates = [
+  {
+    name: 'AWS Certified Solutions Architect, Associate',
+    exam: 'SAA-C03',
+    issued: 'March 2023',
+    text: 'Designing cloud systems that are secure, stay up when something fails, perform well and keep costs under control.',
+  },
+  {
+    name: 'AWS Certified Cloud Practitioner',
+    exam: 'CLF-C01',
+    issued: 'February 2023',
+    text: 'How the AWS cloud works: its main services, shared security, pricing and support.',
+  },
+]
+
+export const aiRules = [
+  { name: 'The writer never reviews', text: 'Each agent starts with fresh context and reads the real code, not a summary.' },
+  { name: 'Company data stays separate', text: 'QA acts as another company and tries to open the data before anything ships.' },
+  { name: 'A person decides', text: 'After three failures the agents stop. People do every final review.' },
+  { name: 'When unsure, it fails', text: 'An unclear requirement goes back to a person quickly. The agents don’t guess.' },
+  { name: 'More thinking where it matters', text: 'Effort is set for each step, and planning gets the most.' },
+  { name: 'Standards for each codebase', text: 'Frontend and backend have their own rules, and reviews look for duplicated code.' },
+]
 
 export const education = {
   degree: 'Bachelor of Engineering, Computer Engineering',
