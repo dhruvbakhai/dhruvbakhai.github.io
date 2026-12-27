@@ -7,6 +7,60 @@ export const contact = {
   github: 'https://github.com/dhruvbakhai',
 }
 
+export const facts = [
+  { value: '4+', name: 'years of experience' },
+  { value: '3', name: 'companies' },
+  { value: '2', name: 'AWS certifications' },
+  { value: '8.65', name: 'CPI in computer engineering' },
+]
+
+// The example on the first screen: one booking on its way through every layer.
+export const booking = [
+  {
+    layer: 'Interface',
+    tool: 'React',
+    note: 'The patient taps a time. The button locks, so one tap sends one request.',
+    code: `<button
+  disabled={saving}
+  onClick={() => book(slot.id)}
+>
+  Book 10:30
+</button>`,
+  },
+  {
+    layer: 'API',
+    tool: 'NestJS',
+    note: 'The server checks who is asking before it does anything.',
+    code: `@Post('bookings')
+@UseGuards(PatientGuard)
+book(@Body() body: BookSlot, @User() user) {
+  return this.bookings
+    .create(body.slotId, user.id)
+}`,
+  },
+  {
+    layer: 'Database',
+    tool: 'PostgreSQL',
+    note: 'The database allows one booking for each slot, even if two people tap together.',
+    code: `create table booking (
+  id         uuid primary key,
+  slot_id    uuid not null unique,
+  patient_id uuid not null
+    references patient
+);`,
+  },
+  {
+    layer: 'Live update',
+    tool: 'WebSockets',
+    note: 'The therapist sees the booking straight away, without a refresh.',
+    code: `socket.on('booked', (slot) => {
+  setSlots((slots) =>
+    markTaken(slots, slot.id)
+  )
+})`,
+  },
+]
+
 export const jobs = [
   {
     years: '2025 to now',
@@ -82,11 +136,11 @@ export const projects = [
 ]
 
 export const skills = [
-  { name: 'Frontend', list: ['React', 'Next.js', 'Vue', 'Nuxt', 'TypeScript', 'Redux Toolkit', 'TanStack Query'] },
-  { name: 'Backend', list: ['Node.js', 'Express', 'NestJS', 'REST APIs', 'WebSockets'] },
-  { name: 'Data', list: ['PostgreSQL', 'MongoDB', 'Redis', 'Prisma', 'Mongoose'] },
-  { name: 'AI', list: ['Claude', 'AI agents', 'Multi-agent workflows', 'AI code review'] },
-  { name: 'Delivery', list: ['Docker', 'AWS', 'GitLab CI', 'GitHub Actions', 'Jenkins', 'Cypress', 'Jest'] },
+  { name: 'Frontend', text: 'Screens that are fast, clear and easy to change.', list: ['React', 'Next.js', 'Vue', 'Nuxt', 'TypeScript', 'Redux Toolkit', 'TanStack Query'] },
+  { name: 'Backend', text: 'APIs that check access and handle failure.', list: ['Node.js', 'Express', 'NestJS', 'REST APIs', 'WebSockets'] },
+  { name: 'Data', text: 'Models that keep the data correct.', list: ['PostgreSQL', 'MongoDB', 'Redis', 'Prisma', 'Mongoose'] },
+  { name: 'AI', text: 'Agents that plan, write, review and test.', list: ['Claude', 'AI agents', 'Multi-agent workflows', 'AI code review'] },
+  { name: 'Delivery', text: 'Tests, containers and automatic releases.', list: ['Docker', 'AWS', 'GitLab CI', 'GitHub Actions', 'Jenkins', 'Cypress', 'Jest'] },
 ]
 
 export const certificates = [

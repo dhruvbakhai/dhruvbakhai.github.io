@@ -3,6 +3,10 @@ import { useEffect, useRef } from 'react'
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 const points = 140
 
+// Red, green and blue of the three colours along the ribbon.
+const dayColors = [0.86, 0.55, 0.34, 0.24, 0.62, 0.47, 0.04, 0.35, 0.26]
+const nightColors = [0.96, 0.67, 0.45, 0.45, 0.79, 0.62, 0.24, 0.55, 0.42]
+
 // The graphics card works out every point, so the page itself has almost nothing to do.
 // A ribbon made of thin lines. It bends along its length and slowly twists, so its sides cross.
 const placePoints = `#version 300 es
@@ -37,14 +41,14 @@ void main() {
 const colorPoints = `#version 300 es
 precision highp float;
 uniform float thickness, fade;
+uniform vec3 colors[3];
 in float edge, strength;
 in vec2 place;
 out vec4 color;
 
 void main() {
   float position = clamp((place.x + 1.0 - place.y) * 0.5, 0.0, 1.0);
-  vec3 light = vec3(0.392, 0.780, 0.408), green = vec3(0.063, 0.682, 0.502), deep = vec3(0.031, 0.467, 0.388);
-  vec3 mixed = position < 0.42 ? mix(light, green, position / 0.42) : mix(green, deep, (position - 0.42) / 0.58);
+  vec3 mixed = position < 0.42 ? mix(colors[0], colors[1], position / 0.42) : mix(colors[1], colors[2], (position - 0.42) / 0.58);
   float cover = clamp(thickness * 0.5 + 0.5 - abs(edge), 0.0, 1.0);
   float shown = mix(1.0, clamp((place.x - 0.06) / 0.42, 0.0, 1.0), fade);
   float alpha = cover * strength * shown;
@@ -63,7 +67,7 @@ function createProgram(gl: WebGL2RenderingContext) {
   return program
 }
 
-export function Ribbon() {
+export function Ribbon({ night = false }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
@@ -79,6 +83,7 @@ export function Ribbon() {
     gl.enable(gl.BLEND)
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
     const set = (name: string, value: number) => gl.uniform1f(gl.getUniformLocation(program, name), value)
+    gl.uniform3fv(gl.getUniformLocation(program, 'colors'), night ? nightColors : dayColors)
     const timeSpot = gl.getUniformLocation(program, 'time')
     const leanSpot = gl.getUniformLocation(program, 'lean')
 
@@ -148,7 +153,7 @@ export function Ribbon() {
       watcher.disconnect()
       window.removeEventListener('pointermove', onMove)
     }
-  }, [])
+  }, [night])
 
   return <canvas className="ribbon" ref={canvasRef} aria-hidden="true" />
 }

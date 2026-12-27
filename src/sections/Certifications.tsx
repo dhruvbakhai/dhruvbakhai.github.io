@@ -1,4 +1,4 @@
-import { certificates } from '../content'
+import { certificates, education } from '../content'
 
 // The fine line pattern printed on real certificates: one oval, drawn again and again while turning.
 const turns = Array.from({ length: 30 }, (_, i) => i * 6)
@@ -9,9 +9,9 @@ function Seal({ id, year }: { id: string; year: string }) {
       <svg viewBox="-160 -160 320 320">
         <defs>
           <linearGradient id={id} x1="0" y1="1" x2="1" y2="0">
-            <stop offset="0" stopColor="#64c768" />
-            <stop offset="0.5" stopColor="#10ae80" />
-            <stop offset="1" stopColor="#087763" />
+            <stop offset="0" stopColor="#d98a54" />
+            <stop offset="0.5" stopColor="#2f9a74" />
+            <stop offset="1" stopColor="#0b5a43" />
           </linearGradient>
         </defs>
         <g fill="none" stroke={`url(#${id})`}>
@@ -26,7 +26,7 @@ function Seal({ id, year }: { id: string; year: string }) {
 export function Certifications() {
   return (
     <section className="band" id="certifications">
-      <h2>Certifications</h2>
+      <h2>Certified in AWS, <span>trained as a computer engineer</span></h2>
       <div className="certificates">
         {certificates.map((certificate) => (
           <article className="certificate" key={certificate.exam}>
@@ -37,6 +37,14 @@ export function Certifications() {
             <p className="issued"><span>Issued <b>{certificate.issued}</b></span> <span>Exam <b>{certificate.exam}</b></span></p>
           </article>
         ))}
+        <article className="certificate degree">
+          <div>
+            <p className="soft">{education.place}</p>
+            <h3>{education.degree}</h3>
+            <p className="issued"><span><b>{education.years}</b></span></p>
+          </div>
+          <p className="score"><b>{education.cpi}</b> CPI out of 10</p>
+        </article>
       </div>
     </section>
   )

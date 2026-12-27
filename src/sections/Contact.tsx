@@ -12,7 +12,7 @@ export function Contact() {
   }
 
   return (
-    <footer id="contact">
+    <footer className="night" id="contact">
       <h2>Have a full stack role in mind?</h2>
       <p className="summary">I’d be glad to hear about it. Call me or send an email.</p>
 
@@ -37,7 +37,7 @@ export function Contact() {
         </a>
       </div>
 
-      <Ribbon />
+      <Ribbon night />
       <p className="end"><span>Dhruv Bakhai</span> <span>Ahmedabad, Gujarat, India</span></p>
     </footer>
   )

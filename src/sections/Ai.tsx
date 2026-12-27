@@ -51,8 +51,8 @@ export function Ai() {
   const step = steps[now]
 
   return (
-    <section className="band" id="ai">
-      <h2>AI engineering</h2>
+    <section className="band night" id="ai">
+      <h2>AI engineering, <span>with people in charge</span></h2>
       <article className="workflow">
         <div className="workflow-head">
           <div>
