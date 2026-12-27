@@ -1,66 +1,85 @@
-import { useEffect, useState } from 'react'
-import { type Result, runTicket, tickets } from '../workflow'
+import { useEffect, useRef, useState } from 'react'
+import { example, runTicket, type Stage } from '../workflow'
 
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-const resultNames: Record<Result, string> = { pass: 'Passed', fail: 'Sent back', stop: 'Stopped' }
+
+const phases: { name: string; stages: Stage[] }[] = [
+  { name: 'Design', stages: ['Plan', 'Architecture', 'Architecture review'] },
+  { name: 'Build', stages: ['Write the code', 'Code review', 'Final architecture review'] },
+  { name: 'Prove', stages: ['QA', 'Pull request text', 'A person reviews'] },
+]
+
+const steps = runTicket(example)
+const lastStep = steps.length - 1
 
 export function Workflow() {
-  const [picked, setPicked] = useState(0)
-  const steps = runTicket(tickets[picked].failure)
-  const [shown, setShown] = useState(steps.length)
+  const [now, setNow] = useState(lastStep)
+  const [playing, setPlaying] = useState(false)
+  const diagram = useRef<HTMLDivElement>(null)
+
+  // Plays once by itself, when the diagram is first seen.
+  useEffect(() => {
+    if (calm) return
+    const watcher = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      watcher.disconnect()
+      play()
+    }, { threshold: 0.6 })
+    watcher.observe(diagram.current!)
+    return () => watcher.disconnect()
+  }, [])
 
   useEffect(() => {
-    if (shown >= steps.length) return
-    const timer = setTimeout(() => setShown(shown + 1), 260)
+    if (!playing) return
+    const failed = steps[now].result === 'fail'
+    const timer = setTimeout(() => {
+      if (now === lastStep) setPlaying(false)
+      else setNow(now + 1)
+    }, failed ? 2200 : 850)
     return () => clearTimeout(timer)
-  }, [shown, steps.length])
+  }, [playing, now])
 
-  function run(index: number) {
-    setPicked(index)
-    setShown(calm ? runTicket(tickets[index].failure).length : 1)
+  function play() {
+    setNow(0)
+    setPlaying(true)
   }
 
+  // The newest result of a stage so far, or nothing if the ticket has not been there yet.
+  const resultOf = (stage: Stage) => steps.slice(0, now + 1).findLast((step) => step.stage === stage)?.result
+  const step = steps[now]
+
   return (
-    <section className="band split" id="workflow">
-      <div>
-        <h2>AI workflow</h2>
-        <p className="summary">
-          I helped build a workflow with Claude that takes a ticket and prepares a reviewed pull request, for a product
-          that many companies share.
-        </p>
-        <dl className="rules">
-          <div>
-            <dt>The writer never reviews</dt>
-            <dd>Every agent starts with fresh context and reads the real code.</dd>
-          </div>
-          <div>
-            <dt>Company data stays separate</dt>
-            <dd>Reviewers look for the check in the code. QA then tries to open another company’s data.</dd>
-          </div>
-          <div>
-            <dt>People decide</dt>
-            <dd>After three failures the agents stop. A person always does the final review.</dd>
-          </div>
-        </dl>
+    <article className="project workflow" id="workflow">
+      <div className="workflow-head">
+        <div>
+          <h3>AI ticket-to-pull-request workflow</h3>
+          <p className="summary">
+            A team of AI agents takes a ticket and prepares a reviewed pull request. I helped build it with Claude at
+            work, for a product that many companies share.
+          </p>
+        </div>
+        <button className="button" onClick={play} disabled={playing}>{playing ? 'Running' : 'Run a ticket'}</button>
       </div>
 
-      <div className="run">
-        <div className="run-tabs" role="group" aria-label="Pick an example">
-          {tickets.map((ticket, i) => (
-            <button key={ticket.name} aria-pressed={i === picked} onClick={() => run(i)}>{ticket.name}</button>
-          ))}
-        </div>
-        <ol>
-          {steps.map((step, i) => (
-            <li key={i} data-result={step.result} data-shown={i < shown}>
-              <span>{step.stage}</span>
-              <b>{resultNames[step.result]}</b>
-              {step.result !== 'pass' && <p>{step.note}</p>}
-            </li>
-          ))}
-        </ol>
-        <p className="soft">A simulation of the workflow’s rules, not a recording of a real ticket.</p>
+      <div className="diagram" ref={diagram}>
+        {phases.map((phase) => (
+          <section key={phase.name}>
+            <h4>{phase.name}</h4>
+            <ol>
+              {phase.stages.map((stage) => (
+                <li key={stage} data-result={resultOf(stage)} data-now={stage === step.stage}>{stage}</li>
+              ))}
+            </ol>
+          </section>
+        ))}
       </div>
-    </section>
+      <p className="note" data-result={step.result}><b>{step.stage}:</b> {step.note}</p>
+
+      <ul className="rules">
+        <li><b>The writer never reviews.</b> Each agent starts with fresh context and reads the real code.</li>
+        <li><b>Company data stays separate.</b> QA tries to open another company’s data before anything ships.</li>
+        <li><b>A person decides.</b> After three failures the agents stop, and people do every final review.</li>
+      </ul>
+    </article>
   )
 }

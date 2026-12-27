@@ -1,10 +1,9 @@
-import { contact } from './content'
 import { Contact } from './sections/Contact'
+import { Education } from './sections/Education'
 import { Experience } from './sections/Experience'
 import { Hero } from './sections/Hero'
 import { Projects } from './sections/Projects'
 import { Skills } from './sections/Skills'
-import { Workflow } from './sections/Workflow'
 
 export function App() {
   return (
@@ -16,15 +15,16 @@ export function App() {
           <a href="#projects">Projects</a>
           <a href="#workflow">AI workflow</a>
           <a href="#skills">Skills</a>
+          <a href="#education">Education</a>
         </nav>
-        <a className="button" href={`mailto:${contact.email}`}>Email me</a>
+        <a className="button" href="#contact">Contact me</a>
       </header>
       <main>
         <Hero />
         <Experience />
         <Projects />
-        <Workflow />
         <Skills />
+        <Education />
         <Contact />
       </main>
     </>

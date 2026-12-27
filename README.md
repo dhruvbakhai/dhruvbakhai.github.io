@@ -2,7 +2,7 @@
 
 The personal site of Dhruv Bakhai, full stack developer. Live at https://dhruvbakhai.github.io
 
-Built with React, TypeScript and Vite. The moving background is a small WebGL shader, with no 3D library.
+Built with React, TypeScript and Vite. The stack on the first screen is plain HTML and CSS, turned in 3D.
 
 ## Run it
 
@@ -23,6 +23,6 @@ Every push to `main` is tested, built and published by GitHub Actions.
 | --- | --- |
 | `src/content.ts` | Jobs, projects, skills and links |
 | `src/sections/` | One file for each part of the page |
-| `src/Silk.tsx` | The moving background of the first screen |
-| `src/workflow.ts` | The rules behind the AI workflow example |
+| `src/Stack.tsx` | The interface, API and database layers on the first screen |
+| `src/workflow.ts` | The rules behind the AI workflow diagram |
 | `src/styles.css` | All styles |

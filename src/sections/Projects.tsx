@@ -1,5 +1,6 @@
 import { projects } from '../content'
 import { Tools } from '../Tools'
+import { Workflow } from './Workflow'
 
 export function Projects() {
   return (
@@ -22,6 +23,7 @@ export function Projects() {
           </div>
         </article>
       ))}
+      <Workflow />
     </section>
   )
 }

@@ -12,10 +12,6 @@ export function Skills() {
           </div>
         ))}
       </div>
-      <p className="study">
-        Bachelor of Engineering in Computer Engineering, LDRP Institute of Technology and Research, Gandhinagar, 2018 to
-        2022
-      </p>
     </section>
   )
 }

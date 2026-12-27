@@ -2,6 +2,7 @@
 
 export const contact = {
   email: 'dhruvbakhai.in@gmail.com',
+  phone: '+91 84880 65000',
   linkedin: 'https://www.linkedin.com/in/dhruvsoni1478',
   github: 'https://github.com/dhruvbakhai',
 }
@@ -85,4 +86,21 @@ export const skills = [
   { name: 'Backend', list: ['Node.js', 'Express', 'NestJS', 'REST APIs', 'WebSockets'] },
   { name: 'Data', list: ['PostgreSQL', 'MongoDB', 'Redis', 'Prisma', 'Mongoose'] },
   { name: 'Delivery', list: ['Docker', 'AWS', 'GitLab CI', 'GitHub Actions', 'Jenkins', 'Cypress', 'Jest'] },
+]
+
+export const education = [
+  {
+    years: '2018 to 2022',
+    name: 'Computer Engineering',
+    text: 'Bachelor of Engineering',
+    place: 'LDRP Institute of Technology and Research, Gandhinagar',
+    result: 'CPI 8.65 out of 10',
+  },
+  {
+    years: '2023',
+    name: 'AWS Solutions Architect',
+    text: 'AWS Certified, Associate level',
+    place: 'Amazon Web Services',
+    result: 'SAA-C03',
+  },
 ]
