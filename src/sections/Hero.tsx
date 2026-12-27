@@ -1,10 +1,11 @@
 import { contact } from '../content'
-import { Stack } from '../Stack'
+import { Ribbon } from '../Ribbon'
 
 export function Hero() {
   return (
     <section className="hero" id="top">
-      <div>
+      <Ribbon />
+      <div className="hero-text">
         <h1>Dhruv Bakhai <span>Full stack developer</span></h1>
         <p className="summary">
           I build web products end to end: the interface, the APIs behind it, and the database under both. 4+ years of
@@ -16,7 +17,6 @@ export function Hero() {
           <a className="button plain" href={contact.linkedin}>LinkedIn</a>
         </div>
       </div>
-      <Stack />
     </section>
   )
 }

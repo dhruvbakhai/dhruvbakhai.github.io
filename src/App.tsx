@@ -1,3 +1,4 @@
+import { Certification } from './sections/Certification'
 import { Contact } from './sections/Contact'
 import { Education } from './sections/Education'
 import { Experience } from './sections/Experience'
@@ -15,7 +16,7 @@ export function App() {
           <a href="#projects">Projects</a>
           <a href="#workflow">AI workflow</a>
           <a href="#skills">Skills</a>
-          <a href="#education">Education</a>
+          <a href="#certification">Certification</a>
         </nav>
         <a className="button" href="#contact">Contact me</a>
       </header>
@@ -24,6 +25,7 @@ export function App() {
         <Experience />
         <Projects />
         <Skills />
+        <Certification />
         <Education />
         <Contact />
       </main>

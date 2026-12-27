@@ -4,17 +4,14 @@ export function Education() {
   return (
     <section className="band" id="education">
       <h2>Education</h2>
-      <div className="studies">
-        {education.map((item) => (
-          <article key={item.name}>
-            <p className="soft">{item.years}</p>
-            <h3>{item.name}</h3>
-            <p>{item.text}</p>
-            <p className="soft">{item.place}</p>
-            <p className="result">{item.result}</p>
-          </article>
-        ))}
-      </div>
+      <article className="degree">
+        <div>
+          <h3>{education.degree}</h3>
+          <p>{education.place}</p>
+          <p className="soft">{education.years}</p>
+        </div>
+        <p className="score"><b>{education.cpi}</b> CPI out of 10</p>
+      </article>
     </section>
   )
 }

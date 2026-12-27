@@ -88,19 +88,23 @@ export const skills = [
   { name: 'Delivery', list: ['Docker', 'AWS', 'GitLab CI', 'GitHub Actions', 'Jenkins', 'Cypress', 'Jest'] },
 ]
 
-export const education = [
-  {
-    years: '2018 to 2022',
-    name: 'Computer Engineering',
-    text: 'Bachelor of Engineering',
-    place: 'LDRP Institute of Technology and Research, Gandhinagar',
-    result: 'CPI 8.65 out of 10',
-  },
-  {
-    years: '2023',
-    name: 'AWS Solutions Architect',
-    text: 'AWS Certified, Associate level',
-    place: 'Amazon Web Services',
-    result: 'SAA-C03',
-  },
-]
+export const certificate = {
+  level: 'Associate',
+  exam: 'SAA-C03',
+  issued: 'March 2023',
+  text: 'Certified by Amazon Web Services to design systems that are secure, stay up, perform well and keep costs under control.',
+  // The share of each topic in the official exam guide.
+  topics: [
+    { name: 'Secure architectures', share: 30 },
+    { name: 'Resilient architectures', share: 26 },
+    { name: 'High-performing architectures', share: 24 },
+    { name: 'Cost-optimized architectures', share: 20 },
+  ],
+}
+
+export const education = {
+  degree: 'Bachelor of Engineering, Computer Engineering',
+  place: 'LDRP Institute of Technology and Research, Gandhinagar',
+  years: '2018 to 2022',
+  cpi: '8.65',
+}
