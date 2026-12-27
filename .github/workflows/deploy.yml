@@ -1,0 +1,42 @@
+name: Deploy
+
+# Runs after every push to main. "workflow_dispatch" adds a button to run it by hand.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Only what is needed to publish the site.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Two deploys never run at the same time.
+concurrency: pages
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      # Copy the code onto the empty machine
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      # Install, test and build, like on your own computer
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+
+      # Hand the dist folder to GitHub Pages
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+      - uses: actions/deploy-pages@v5
+        id: deployment
