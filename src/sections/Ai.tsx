@@ -1,11 +1,12 @@
 import { aiFeatures } from '../content'
+import { Heading } from '../Heading'
 import { Tools } from '../Tools'
 import { Workflow } from './Workflow'
 
 export function Ai() {
   return (
     <section className="band night" id="ai">
-      <h2>AI features, <span>built into real products</span></h2>
+      <Heading text="AI features," accent="built into real products" />
       <div className="ai-features">
         {aiFeatures.map((feature) => (
           <article className="panel" key={feature.name}>

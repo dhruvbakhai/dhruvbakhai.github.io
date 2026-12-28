@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { contact } from '../content'
+import { Heading } from '../Heading'
 import { Ribbon } from '../Ribbon'
 
 export function Contact() {
@@ -13,7 +14,7 @@ export function Contact() {
 
   return (
     <footer className="night" id="contact">
-      <h2>Have an AI full stack role in mind?</h2>
+      <Heading text="Have an AI full stack role in mind?" />
       <p className="summary">I’d be glad to hear about it. Call me or send an email.</p>
 
       <div className="links">

@@ -1,10 +1,11 @@
 import { skills } from '../content'
+import { Heading } from '../Heading'
 import { Tools } from '../Tools'
 
 export function Skills() {
   return (
     <section className="band tinted" id="skills">
-      <h2>What I work with, <span>layer by layer</span></h2>
+      <Heading text="What I work with," accent="layer by layer" />
       <div className="skills">
         {skills.map((group) => (
           <article key={group.name}>

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import { layers } from '../content'
 
 // What is drawn on each plate. Every plate is a flat 150 by 150 square that the SVG tilts.
@@ -27,8 +27,19 @@ const drawings: ReactNode[] = [
 ]
 
 export function StackCard() {
+  const cardRef = useRef<HTMLDivElement>(null)
+
+  // The plates float only while they are on the screen.
+  useEffect(() => {
+    const watcher = new IntersectionObserver(([entry]) => {
+      entry.target.toggleAttribute('data-away', !entry.isIntersecting)
+    })
+    watcher.observe(cardRef.current!)
+    return () => watcher.disconnect()
+  }, [])
+
   return (
-    <div className="stack-card">
+    <div className="stack-card" ref={cardRef}>
       <h2>What I work on, layer by layer</h2>
       <ul>
         {layers.map((layer, i) => (

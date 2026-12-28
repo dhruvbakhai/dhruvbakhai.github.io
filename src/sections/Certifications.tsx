@@ -1,4 +1,5 @@
 import { certificates, education } from '../content'
+import { Heading } from '../Heading'
 
 // The fine line pattern printed on real certificates: one oval, drawn again and again while turning.
 const turns = Array.from({ length: 30 }, (_, i) => i * 6)
@@ -26,7 +27,7 @@ function Seal({ id, year }: { id: string; year: string }) {
 export function Certifications() {
   return (
     <section className="band" id="certifications">
-      <h2>Certified in AWS, <span>trained as a computer engineer</span></h2>
+      <Heading text="Certified in AWS," accent="trained as a computer engineer" />
       <div className="certificates">
         {certificates.map((certificate) => (
           <article className="certificate" key={certificate.exam}>

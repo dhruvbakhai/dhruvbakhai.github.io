@@ -1,4 +1,5 @@
 import { contact, facts } from '../content'
+import { Heading } from '../Heading'
 import { Ribbon } from '../Ribbon'
 import { StackCard } from './StackCard'
 
@@ -8,7 +9,7 @@ export function Hero() {
       <Ribbon />
       <div className="hero-text">
         <p className="badge">Immediate joiner, in Ahmedabad or remote</p>
-        <h1>Dhruv Bakhai, <span>AI full stack developer</span></h1>
+        <Heading level="h1" text="Dhruv Bakhai," accent="AI full stack developer" />
         <p className="summary">
           I work on web products end to end with React, Next.js, Node.js and Python, and on the AI inside them: RAG
           chatbots, data assistants, document parsers and agent workflows.
@@ -22,7 +23,7 @@ export function Hero() {
       </div>
       <StackCard />
       <dl className="facts">
-        {facts.map((fact) => <div key={fact.name}><dt>{fact.name}</dt><dd>{fact.value}</dd></div>)}
+        {facts.map((fact, i) => <div key={fact.name} style={{ '--i': i }}><dt>{fact.name}</dt><dd>{fact.value}</dd></div>)}
       </dl>
     </section>
   )

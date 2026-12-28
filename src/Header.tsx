@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { contact } from './content'
 
 const sections = [
   { id: 'ai', name: 'AI work' },
@@ -31,7 +32,12 @@ export function Header() {
 
   return (
     <header data-open={open}>
-      <a className="name" href="#top" onClick={() => setOpen(false)}>Dhruv Bakhai</a>
+      <a className="button plain cv" href={contact.cv} target="_blank" rel="noreferrer">
+        <svg viewBox="0 0 20 20" width="18" aria-hidden="true">
+          <path d="M5 2h7l4 4v12H5zM12 2v4h4M8 11h5M8 14h5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" />
+        </svg>
+        View CV
+      </a>
       <nav id="menu" aria-label="Sections">
         {sections.map(({ id, name }) => (
           <a key={id} href={`#${id}`} aria-current={current === id || undefined} onClick={() => setOpen(false)}>{name}</a>

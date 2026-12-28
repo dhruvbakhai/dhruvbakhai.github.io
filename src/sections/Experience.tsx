@@ -1,10 +1,11 @@
 import { jobs } from '../content'
+import { Heading } from '../Heading'
 import { Tools } from '../Tools'
 
 export function Experience() {
   return (
     <section className="band" id="experience">
-      <h2>From pipelines to products, <span>across the whole stack</span></h2>
+      <Heading text="From pipelines to products," accent="across the whole stack" />
       {jobs.map((job) => (
         <article className="job" key={job.company}>
           <div className="job-head">

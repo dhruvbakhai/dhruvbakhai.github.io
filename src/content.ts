@@ -1,6 +1,7 @@
 // All the words on the site. Change them here.
 
 export const contact = {
+  cv: './Dhruv-Bakhai-CV.pdf', // the file in public/, replace it to change the CV
   email: 'dhruvbakhai.in@gmail.com',
   phone: '+91 84880 65000',
   linkedin: 'https://www.linkedin.com/in/dhruvsoni1478',
