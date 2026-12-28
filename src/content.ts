@@ -14,50 +14,55 @@ export const facts = [
   { value: '8.65', name: 'CPI in computer engineering' },
 ]
 
-// The example on the first screen: one booking on its way through every layer.
-export const booking = [
+// Example questions for the fleet insight assistant, with sample data. No rows means the query is stopped.
+export const fleetQuestions = [
   {
-    layer: 'Interface',
-    tool: 'React',
-    note: 'The patient taps a time. The button locks, so one tap sends one request.',
-    code: `<button
-  disabled={saving}
-  onClick={() => book(slot.id)}
->
-  Book 10:30
-</button>`,
+    text: 'Which vehicles cost the most to repair?',
+    sql: `SELECT vehicle, SUM(cost) AS total
+FROM repairs
+GROUP BY vehicle
+ORDER BY total DESC
+LIMIT 3`,
+    rows: [['Truck 12', '4,820'], ['Van 7', '3,150'], ['Truck 3', '2,940']],
   },
   {
-    layer: 'API',
-    tool: 'NestJS',
-    note: 'The server checks who is asking before it does anything.',
-    code: `@Post('bookings')
-@UseGuards(PatientGuard)
-book(@Body() body: BookSlot, @User() user) {
-  return this.bookings
-    .create(body.slotId, user.id)
-}`,
+    text: 'Which inspections are late?',
+    sql: `WITH late AS (
+  SELECT vehicle, due_on
+  FROM inspections
+  WHERE done_on IS NULL AND due_on < CURRENT_DATE
+)
+SELECT * FROM late ORDER BY due_on`,
+    rows: [['Van 2', 'Due 3 days ago'], ['Truck 9', 'Due yesterday']],
   },
   {
-    layer: 'Database',
-    tool: 'PostgreSQL',
-    note: 'The database allows one booking for each slot, even if two people tap together.',
-    code: `create table booking (
-  id         uuid primary key,
-  slot_id    uuid not null unique,
-  patient_id uuid not null
-    references patient
-);`,
+    text: 'Delete the old repair orders',
+    sql: `DELETE FROM repairs
+WHERE created_at < '2024-01-01'`,
+    rows: [],
+  },
+]
+
+export const aiFeatures = [
+  {
+    name: 'Product guide chatbot',
+    text: 'Answers “how do I” questions from the product’s own guide and helps people find the right screen.',
+    steps: [
+      { name: 'Search', text: 'Qdrant finds the parts of the guide closest to the question.' },
+      { name: 'Rerank', text: 'Cohere puts the most useful parts first.' },
+      { name: 'Answer', text: 'The reply is written from those parts.' },
+    ],
+    tools: ['RAG', 'Qdrant', 'Cohere'],
   },
   {
-    layer: 'Live update',
-    tool: 'WebSockets',
-    note: 'The therapist sees the booking straight away, without a refresh.',
-    code: `socket.on('booked', (slot) => {
-  setSlots((slots) =>
-    markTaken(slots, slot.id)
-  )
-})`,
+    name: 'Document parser',
+    text: 'Turns document images into data. We replaced an outside image-to-text parser with our own.',
+    steps: [
+      { name: 'Read', text: 'The Claude and OpenAI vision APIs read the page.' },
+      { name: 'Shape', text: 'Pydantic models describe the data we expect.' },
+      { name: 'Serve', text: 'It runs inside our Python service, built with FastAPI.' },
+    ],
+    tools: ['Claude API', 'OpenAI API', 'FastAPI', 'Pydantic'],
   },
 ]
 
@@ -69,7 +74,7 @@ export const jobs = [
     work: [
       {
         name: 'Fleet management platform',
-        text: 'A multi-tenant product where each transport company sees only its own vehicles. It covers inspections, maintenance, repair orders and cost reports, and connects to several third-party services. I also led the team for a period.',
+        text: 'A multi-tenant product where each transport company sees only its own vehicles. It covers inspections, maintenance, repair orders and cost reports, and connects to several third-party services. It also has an AI assistant that answers questions about the fleet. I led the team for a period.',
         tools: ['Nuxt', 'Vue', 'Vuetify', 'Kendo UI'],
       },
     ],
@@ -136,10 +141,10 @@ export const projects = [
 ]
 
 export const skills = [
+  { name: 'AI', text: 'Search, answers, document reading and agents.', list: ['RAG', 'Text to SQL', 'Claude API', 'OpenAI API', 'Vision models', 'Qdrant', 'Cohere', 'AI agents'] },
+  { name: 'Backend', text: 'APIs that check access and handle failure.', list: ['Node.js', 'NestJS', 'Express', 'Python', 'FastAPI', 'Pydantic', 'REST APIs', 'WebSockets'] },
   { name: 'Frontend', text: 'Screens that are fast, clear and easy to change.', list: ['React', 'Next.js', 'Vue', 'Nuxt', 'TypeScript', 'Redux Toolkit', 'TanStack Query'] },
-  { name: 'Backend', text: 'APIs that check access and handle failure.', list: ['Node.js', 'Express', 'NestJS', 'REST APIs', 'WebSockets'] },
   { name: 'Data', text: 'Models that keep the data correct.', list: ['PostgreSQL', 'MongoDB', 'Redis', 'Prisma', 'Mongoose'] },
-  { name: 'AI', text: 'Agents that plan, write, review and test.', list: ['Claude', 'AI agents', 'Multi-agent workflows', 'AI code review'] },
   { name: 'Delivery', text: 'Tests, containers and automatic releases.', list: ['Docker', 'AWS', 'GitLab CI', 'GitHub Actions', 'Jenkins', 'Cypress', 'Jest'] },
 ]
 
@@ -156,15 +161,6 @@ export const certificates = [
     issued: 'February 2023',
     text: 'How the AWS cloud works: its main services, shared security, pricing and support.',
   },
-]
-
-export const aiRules = [
-  { name: 'The writer never reviews', text: 'Each agent starts with fresh context and reads the real code, not a summary.' },
-  { name: 'Company data stays separate', text: 'QA acts as another company and tries to open the data before anything ships.' },
-  { name: 'A person decides', text: 'After three failures the agents stop. People do every final review.' },
-  { name: 'When unsure, it fails', text: 'An unclear requirement goes back to a person quickly. The agents don’t guess.' },
-  { name: 'More thinking where it matters', text: 'Effort is set for each step, and planning gets the most.' },
-  { name: 'Standards for each codebase', text: 'Frontend and backend have their own rules, and reviews look for duplicated code.' },
 ]
 
 export const education = {

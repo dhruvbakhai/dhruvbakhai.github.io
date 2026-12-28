@@ -13,8 +13,8 @@ export function App() {
       <Header />
       <main>
         <Hero />
-        <Experience />
         <Ai />
+        <Experience />
         <Projects />
         <Skills />
         <Certifications />

@@ -13,7 +13,7 @@ export function Contact() {
 
   return (
     <footer className="night" id="contact">
-      <h2>Have a full stack role in mind?</h2>
+      <h2>Have an AI full stack role in mind?</h2>
       <p className="summary">I’d be glad to hear about it. Call me or send an email.</p>
 
       <div className="links">
