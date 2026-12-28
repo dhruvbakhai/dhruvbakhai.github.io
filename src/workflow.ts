@@ -8,7 +8,7 @@ export const stages = [
   'Code review',
   'Final architecture review',
   'QA',
-  'Pull request text',
+  'Pull request review',
   'A person reviews',
 ] as const
 
@@ -28,7 +28,7 @@ const passNotes: Record<Stage, string> = {
   'Code review': 'The company check is in the code.',
   'Final architecture review': 'The code matches the design.',
   'QA': 'Every acceptance check passed.',
-  'Pull request text': 'Written, with the evidence attached.',
+  'Pull request review': 'The description and the evidence match the change.',
   'A person reviews': 'Ready for the final decision.',
 }
 

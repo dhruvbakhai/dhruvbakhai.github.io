@@ -6,7 +6,7 @@ const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 const phases: { name: string; stages: Stage[] }[] = [
   { name: 'Design', stages: ['Plan', 'Architecture', 'Architecture review'] },
   { name: 'Build', stages: ['Write the code', 'Code review', 'Final architecture review'] },
-  { name: 'Prove', stages: ['QA', 'Pull request text', 'A person reviews'] },
+  { name: 'Prove', stages: ['QA', 'Pull request review', 'A person reviews'] },
 ]
 
 const steps = runTicket(example)
@@ -52,10 +52,10 @@ export function Workflow() {
     <article className="panel workflow">
       <div className="workflow-head">
         <div>
-          <h3>Ticket to pull request, with refined Claude skills</h3>
+          <h3>From Jira ticket to pull request, with six agents</h3>
           <p>
-            For our own development we refined a set of skills that plan, write, review and test a change. The reviewer
-            is never the writer, and a person makes the final decision.
+            Refined Claude skills run an architect, an implementer, and code, architecture, QA and pull request
+            reviewers. They work with Jira and GitHub through MCP, and a person makes the final decision.
           </p>
         </div>
         <button className="button plain" onClick={play} disabled={playing}>{playing ? 'Running' : 'Run a ticket'}</button>

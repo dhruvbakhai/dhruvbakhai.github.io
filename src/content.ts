@@ -8,47 +8,36 @@ export const contact = {
 }
 
 export const facts = [
-  { value: '4+', name: 'years of experience' },
-  { value: '3', name: 'companies' },
+  { value: '4.5', name: 'years of experience' },
+  { value: '3', name: 'client countries: USA, Israel, Australia' },
+  { value: '6', name: 'AI agents in one delivery workflow' },
   { value: '2', name: 'AWS certifications' },
-  { value: '8.65', name: 'CPI in computer engineering' },
 ]
 
-// Example questions for the fleet insight assistant, with sample data. No rows means the query is stopped.
-export const fleetQuestions = [
-  {
-    text: 'Which vehicles cost the most to repair?',
-    sql: `SELECT vehicle, SUM(cost) AS total
-FROM repairs
-GROUP BY vehicle
-ORDER BY total DESC
-LIMIT 3`,
-    rows: [['Truck 12', '4,820'], ['Van 7', '3,150'], ['Truck 3', '2,940']],
-  },
-  {
-    text: 'Which inspections are late?',
-    sql: `WITH late AS (
-  SELECT vehicle, due_on
-  FROM inspections
-  WHERE done_on IS NULL AND due_on < CURRENT_DATE
-)
-SELECT * FROM late ORDER BY due_on`,
-    rows: [['Van 2', 'Due 3 days ago'], ['Truck 9', 'Due yesterday']],
-  },
-  {
-    text: 'Delete the old repair orders',
-    sql: `DELETE FROM repairs
-WHERE created_at < '2024-01-01'`,
-    rows: [],
-  },
+// The layers drawn on the first screen, from top to bottom.
+export const layers = [
+  { name: 'Interface', text: 'Fleet dashboards, healthcare portals and loan apps' },
+  { name: 'AI', text: 'Guide chatbot, fleet assistant and document parser' },
+  { name: 'APIs', text: 'REST APIs in NestJS and a Python service in FastAPI' },
+  { name: 'Data', text: 'PostgreSQL, MongoDB and vector search in Qdrant' },
 ]
 
 export const aiFeatures = [
   {
-    name: 'Product guide chatbot',
-    text: 'Answers “how do I” questions from the product’s own guide and helps people find the right screen.',
+    name: 'Fleet insight assistant',
+    text: 'People ask about their fleet in plain words, and the assistant answers from the data.',
     steps: [
-      { name: 'Search', text: 'Qdrant finds the parts of the guide closest to the question.' },
+      { name: 'Write', text: 'The question becomes a SQL query.' },
+      { name: 'Check', text: 'Only queries that read data can run. Everything else is blocked.' },
+      { name: 'Answer', text: 'The result goes back to the person who asked.' },
+    ],
+    tools: ['Text to SQL', 'Python', 'FastAPI'],
+  },
+  {
+    name: 'Product guide chatbot',
+    text: 'Answers questions from the product’s own guide and helps people find the right screen.',
+    steps: [
+      { name: 'Search', text: 'Qdrant finds the closest parts of the guide.' },
       { name: 'Rerank', text: 'Cohere puts the most useful parts first.' },
       { name: 'Answer', text: 'The reply is written from those parts.' },
     ],
@@ -60,44 +49,54 @@ export const aiFeatures = [
     steps: [
       { name: 'Read', text: 'The Claude and OpenAI vision APIs read the page.' },
       { name: 'Shape', text: 'Pydantic models describe the data we expect.' },
-      { name: 'Serve', text: 'It runs inside our Python service, built with FastAPI.' },
+      { name: 'Serve', text: 'It runs inside our own Python service.' },
     ],
-    tools: ['Claude API', 'OpenAI API', 'FastAPI', 'Pydantic'],
+    tools: ['Claude API', 'OpenAI API', 'Pydantic'],
   },
 ]
 
 export const jobs = [
   {
-    years: '2025 to now',
+    years: 'Jun 2025 to now',
     title: 'Software Engineer',
     company: 'Vivansh Infotech',
     work: [
       {
-        name: 'Fleet management platform',
-        text: 'A multi-tenant product where each transport company sees only its own vehicles. It covers inspections, maintenance, repair orders and cost reports, and connects to several third-party services. It also has an AI assistant that answers questions about the fleet. I led the team for a period.',
+        name: 'Fleet management platform, USA',
+        text: 'A multi-tenant product with live telemetry for 1,000+ vehicles. It covers inspections, maintenance, repair orders and cost reports. I also led the team for a period.',
         tools: ['Nuxt', 'Vue', 'Vuetify', 'Kendo UI'],
+      },
+      {
+        name: 'AI features and AI workflow',
+        text: 'The guide chatbot, the fleet insight assistant and the document parser, and a six-agent workflow on Claude that takes a Jira ticket to a reviewed pull request.',
+        tools: ['Python', 'FastAPI', 'Claude', 'MCP', 'RAG'],
       },
     ],
   },
   {
-    years: '2023 to 2025',
+    years: 'Jun 2023 to Jun 2025',
     title: 'Software Engineer, Full Stack',
     company: 'Sublime Data Systems',
     work: [
       {
-        name: 'Healthcare platform',
-        text: 'Separate portals for patients, therapists and admins, each with its own access. I worked on the portals, on REST APIs in NestJS, and on push notifications.',
-        tools: ['React', 'Next.js', 'NestJS', 'Prisma', 'Redux'],
+        name: 'Healthcare portal, Israel',
+        text: 'A platform for 10,000+ users, with separate portals for patients, therapists and admins. I worked on the portals, on REST APIs in NestJS, and on Firebase push notifications.',
+        tools: ['React', 'Next.js', 'NestJS', 'Prisma', 'PostgreSQL', 'Redux', 'Docker'],
       },
       {
-        name: 'Loan management system',
-        text: 'A customer app and an admin app in one monorepo, covering application, assessment, signing, payout and repayment. I led the structure of both apps and mentored junior developers.',
-        tools: ['Next.js', 'Nx', 'MUI', 'Zustand'],
+        name: 'Loan management service, Australia',
+        text: 'I led the frontend architecture, mentored the team, and brought the customer and admin apps into one Nx monorepo.',
+        tools: ['Next.js', 'Nx', 'MUI', 'Zustand', 'TanStack Query'],
+      },
+      {
+        name: 'Video streaming platform',
+        text: 'Worked with the backend and design teams on live streaming, using Agora for video and audio.',
+        tools: ['Agora'],
       },
     ],
   },
   {
-    years: '2022 to 2023',
+    years: 'May 2022 to Jun 2023',
     title: 'Associate Software Engineer, DevOps',
     company: 'Apexon',
     work: [
@@ -141,11 +140,11 @@ export const projects = [
 ]
 
 export const skills = [
-  { name: 'AI', text: 'Search, answers, document reading and agents.', list: ['RAG', 'Text to SQL', 'Claude API', 'OpenAI API', 'Vision models', 'Qdrant', 'Cohere', 'AI agents'] },
-  { name: 'Backend', text: 'APIs that check access and handle failure.', list: ['Node.js', 'NestJS', 'Express', 'Python', 'FastAPI', 'Pydantic', 'REST APIs', 'WebSockets'] },
-  { name: 'Frontend', text: 'Screens that are fast, clear and easy to change.', list: ['React', 'Next.js', 'Vue', 'Nuxt', 'TypeScript', 'Redux Toolkit', 'TanStack Query'] },
+  { name: 'AI', text: 'Search, answers, document reading and agents.', list: ['Claude', 'OpenAI', 'RAG', 'AI agents', 'MCP', 'Text to SQL', 'Vision APIs', 'Prompt design', 'Qdrant', 'Cohere'] },
+  { name: 'Backend', text: 'APIs that check access and handle failure.', list: ['Node.js', 'NestJS', 'Express', 'Python', 'FastAPI', 'Pydantic', 'REST APIs', 'Microservices', 'WebSockets'] },
+  { name: 'Frontend', text: 'Screens that are fast, clear and easy to change.', list: ['React', 'Next.js', 'Vue', 'Nuxt', 'TypeScript', 'Redux Toolkit', 'TanStack Query', 'Zustand', 'Tailwind CSS', 'MUI'] },
   { name: 'Data', text: 'Models that keep the data correct.', list: ['PostgreSQL', 'MongoDB', 'Redis', 'Prisma', 'Mongoose'] },
-  { name: 'Delivery', text: 'Tests, containers and automatic releases.', list: ['Docker', 'AWS', 'GitLab CI', 'GitHub Actions', 'Jenkins', 'Cypress', 'Jest'] },
+  { name: 'Delivery', text: 'Tests, containers and automatic releases.', list: ['AWS', 'Docker', 'GitHub Actions', 'GitLab CI', 'Jenkins', 'Jest', 'Cypress'] },
 ]
 
 export const certificates = [

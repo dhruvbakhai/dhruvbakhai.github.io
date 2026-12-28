@@ -1,17 +1,17 @@
 import { contact, facts } from '../content'
 import { Ribbon } from '../Ribbon'
-import { AnswerCard } from './AnswerCard'
+import { StackCard } from './StackCard'
 
 export function Hero() {
   return (
     <section className="hero" id="top">
       <Ribbon />
       <div className="hero-text">
-        <p className="badge">Open to AI full stack roles in Ahmedabad</p>
+        <p className="badge">Immediate joiner, in Ahmedabad or remote</p>
         <h1>Dhruv Bakhai, <span>AI full stack developer</span></h1>
         <p className="summary">
-          I work on web products end to end, and on the AI inside them: a chatbot that answers from
-          the product guide, an assistant that queries fleet data, and a parser that reads documents.
+          I work on web products end to end with React, Next.js, Node.js and Python, and on the AI inside them: RAG
+          chatbots, data assistants, document parsers and agent workflows.
         </p>
         <div className="links">
           <a className="button" href="#ai">See my AI work</a>
@@ -20,7 +20,7 @@ export function Hero() {
           <a className="button plain" href={contact.linkedin}>LinkedIn</a>
         </div>
       </div>
-      <AnswerCard />
+      <StackCard />
       <dl className="facts">
         {facts.map((fact) => <div key={fact.name}><dt>{fact.name}</dt><dd>{fact.value}</dd></div>)}
       </dl>

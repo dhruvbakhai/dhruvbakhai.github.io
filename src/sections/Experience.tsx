@@ -4,7 +4,7 @@ import { Tools } from '../Tools'
 export function Experience() {
   return (
     <section className="band" id="experience">
-      <h2>Four years across the stack, <span>from pipelines to products</span></h2>
+      <h2>From pipelines to products, <span>across the whole stack</span></h2>
       {jobs.map((job) => (
         <article className="job" key={job.company}>
           <div className="job-head">
