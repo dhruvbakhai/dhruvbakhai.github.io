@@ -3,9 +3,14 @@ import { useEffect, useRef } from 'react'
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 const points = 140
 
-// Red, green and blue of the three colours along the ribbon.
-const dayColors = [0.86, 0.55, 0.34, 0.24, 0.62, 0.47, 0.04, 0.35, 0.26]
-const nightColors = [0.96, 0.67, 0.45, 0.45, 0.79, 0.62, 0.24, 0.55, 0.42]
+// Reads three page colours as red, green and blue from 0 to 1, the way the graphics card wants them.
+function readColors(names: string[]) {
+  const page = getComputedStyle(document.documentElement)
+  return names.flatMap((name) => {
+    const hex = parseInt(page.getPropertyValue(name).trim().slice(1), 16)
+    return [hex >> 16, (hex >> 8) & 255, hex & 255].map((part) => part / 255)
+  })
+}
 
 // The graphics card works out every point, so the page itself has almost nothing to do.
 // A ribbon made of thin lines. It bends along its length and slowly twists, so its sides cross.
@@ -83,7 +88,7 @@ export function Ribbon({ night = false }) {
     gl.enable(gl.BLEND)
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
     const set = (name: string, value: number) => gl.uniform1f(gl.getUniformLocation(program, name), value)
-    gl.uniform3fv(gl.getUniformLocation(program, 'colors'), night ? nightColors : dayColors)
+    gl.uniform3fv(gl.getUniformLocation(program, 'colors'), readColors(night ? ['--warm', '--mid', '--mid-dark'] : ['--warm-dark', '--fresh', '--accent']))
     const timeSpot = gl.getUniformLocation(program, 'time')
     const leanSpot = gl.getUniformLocation(program, 'lean')
 
