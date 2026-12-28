@@ -1,5 +1,6 @@
-import { useEffect, useRef, type ReactNode } from 'react'
+import type { PointerEvent, ReactNode } from 'react'
 import { layers } from '../content'
+import { usePause } from '../usePause'
 
 // What is drawn on each plate. Every plate is a flat 150 by 150 square that the SVG tilts.
 const drawings: ReactNode[] = [
@@ -27,19 +28,23 @@ const drawings: ReactNode[] = [
 ]
 
 export function StackCard() {
-  const cardRef = useRef<HTMLDivElement>(null)
+  const cardRef = usePause<HTMLDivElement>()
 
-  // The plates float only while they are on the screen.
-  useEffect(() => {
-    const watcher = new IntersectionObserver(([entry]) => {
-      entry.target.toggleAttribute('data-away', !entry.isIntersecting)
-    })
-    watcher.observe(cardRef.current!)
-    return () => watcher.disconnect()
-  }, [])
+  // The card turns a little towards the mouse.
+  function turn(event: PointerEvent<HTMLDivElement>) {
+    if (event.pointerType !== 'mouse') return
+    const box = event.currentTarget.getBoundingClientRect()
+    event.currentTarget.style.setProperty('--turn-y', `${((event.clientX - box.left) / box.width - 0.5) * 9}deg`)
+    event.currentTarget.style.setProperty('--turn-x', `${(0.5 - (event.clientY - box.top) / box.height) * 7}deg`)
+  }
+
+  function turnBack() {
+    cardRef.current!.style.setProperty('--turn-x', '0deg')
+    cardRef.current!.style.setProperty('--turn-y', '0deg')
+  }
 
   return (
-    <div className="stack-card" ref={cardRef}>
+    <div className="stack-card" ref={cardRef} onPointerMove={turn} onPointerLeave={turnBack}>
       <h2>What I work on, layer by layer</h2>
       <ul>
         {layers.map((layer, i) => (

@@ -1,4 +1,5 @@
 import { Header } from './Header'
+import { Moving } from './Moving'
 import { Ai } from './sections/Ai'
 import { Certifications } from './sections/Certifications'
 import { Contact } from './sections/Contact'
@@ -13,6 +14,7 @@ export function App() {
       <Header />
       <main>
         <Hero />
+        <Moving />
         <Ai />
         <Experience />
         <Projects />

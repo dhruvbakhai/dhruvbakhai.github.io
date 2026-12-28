@@ -8,11 +8,14 @@ export const contact = {
   github: 'https://github.com/dhruvbakhai',
 }
 
+// The name chosen at goatcounter.com, which keeps the record of visits. While it is empty, nothing is counted.
+export const visitCounter = ''
+
 export const facts = [
-  { value: '4.5', name: 'years of experience' },
-  { value: '3', name: 'client countries: USA, Israel, Australia' },
-  { value: '6', name: 'AI agents in one delivery workflow' },
-  { value: '2', name: 'AWS certifications' },
+  { value: 4.5, after: '+', name: 'years of experience' },
+  { value: 3, after: '+', name: 'client countries: USA, Israel, Australia' },
+  { value: 6, name: 'AI agents in one delivery workflow' },
+  { value: 2, name: 'AWS certifications' },
 ]
 
 // The layers drawn on the first screen, from top to bottom.
@@ -167,5 +170,5 @@ export const education = {
   degree: 'Bachelor of Engineering, Computer Engineering',
   place: 'LDRP Institute of Technology and Research, Gandhinagar',
   years: '2018 to 2022',
-  cpi: '8.65',
+  cpi: 8.65,
 }
