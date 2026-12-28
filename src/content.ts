@@ -58,7 +58,7 @@ export const aiFeatures = [
 export const jobs = [
   {
     years: 'Jun 2025 to now',
-    title: 'Software Engineer (Full Stack)',
+    title: 'Software Developer',
     company: 'Vivansh Infotech',
     work: [
       {
@@ -75,7 +75,7 @@ export const jobs = [
   },
   {
     years: 'Jun 2023 to Jun 2025',
-    title: 'Software Engineer (Full Stack)',
+    title: 'Software Engineer',
     company: 'Sublime Data Systems',
     work: [
       {
