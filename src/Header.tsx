@@ -9,6 +9,9 @@ const sections = [
   { id: 'certifications', name: 'Certifications' },
 ]
 
+// A link such as /?ref=simform tells the visit counter which company it was sent to.
+const sentTo = new URLSearchParams(window.location.search).get('ref') ?? ''
+
 export function Header() {
   const [open, setOpen] = useState(false)
   const [current, setCurrent] = useState('')
@@ -32,7 +35,10 @@ export function Header() {
 
   return (
     <header data-open={open}>
-      <a className="button plain cv" href={contact.cv} target="_blank" rel="noreferrer" data-goatcounter-click="View CV">
+      <a
+        className="button plain cv" href={contact.cv} target="_blank" rel="noreferrer"
+        data-goatcounter-click="View CV" data-goatcounter-title="View CV" data-goatcounter-referrer={sentTo}
+      >
         <svg viewBox="0 0 20 20" width="18" aria-hidden="true">
           <path d="M5 2h7l4 4v12H5zM12 2v4h4M8 11h5M8 14h5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" />
         </svg>
