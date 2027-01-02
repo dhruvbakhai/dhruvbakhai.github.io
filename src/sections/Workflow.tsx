@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { TextMorph } from '../components/text-morph'
 import { example, runTicket, type Stage } from '../workflow'
 
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -58,7 +59,7 @@ export function Workflow() {
             reviewers. They work with Jira and GitHub through MCP, and a person makes the final decision.
           </p>
         </div>
-        <button className="button plain" onClick={play} disabled={playing}>{playing ? 'Running' : 'Run a ticket'}</button>
+        <button className="button plain" onClick={play} disabled={playing}><TextMorph>{playing ? 'Running' : 'Run a ticket'}</TextMorph></button>
       </div>
 
       <div className="diagram" ref={diagram}>

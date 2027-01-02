@@ -6,10 +6,10 @@ import { Workflow } from './Workflow'
 export function Ai() {
   return (
     <section className="band night" id="ai">
-      <Heading text="AI features," accent="built into real products" />
+      <Heading text="AI features built into real products" />
       <div className="ai-features">
         {aiFeatures.map((feature) => (
-          <article className="panel" key={feature.name}>
+          <article className="ai-feature" key={feature.name}>
             <h3>{feature.name}</h3>
             <p>{feature.text}</p>
             <ol className="flow">

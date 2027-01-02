@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { TextMorph } from '../components/text-morph'
 import { contact } from '../content'
 import { Heading } from '../Heading'
 import { Ribbon } from '../Ribbon'
@@ -23,7 +24,7 @@ export function Contact() {
       </div>
 
       <div className="profiles">
-        <button onClick={copyEmail} aria-live="polite">{copied ? 'Email copied' : 'Copy email'}</button>
+        <button onClick={copyEmail} aria-live="polite"><TextMorph>{copied ? 'Email copied' : 'Copy email'}</TextMorph></button>
         <a href={contact.linkedin}>
           <svg viewBox="0 0 24 24" width="22" aria-hidden="true">
             <path fill="currentColor" d="M3 0h18a3 3 0 0 1 3 3v18a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3Zm.6 9.2v11h3.6v-11H3.600Zm1.800-5.500a2.100 2.100 0 1 0 0 4.200 2.100 2.100 0 0 0 0-4.200ZM9.300 9.200v11h3.600v-5.900c0-1.600.6-2.400 1.900-2.400 1.200 0 1.800.8 1.800 2.400v5.900h3.600v-6.600c0-3-1.600-4.700-4.100-4.700-1.600 0-2.700.7-3.300 1.800V9.200H9.300Z" />
