@@ -31,22 +31,23 @@ function Seal({ id, year }: { id: string; year: string }) {
 export function Certifications() {
   return (
     <section className="band" id="certifications">
-      <Heading text="Certified in AWS," accent="trained as a computer engineer" />
+      <Heading text="AWS certifications and degree" />
       <div className="certificates">
         {certificates.map((certificate) => (
           <article className="certificate" key={certificate.exam}>
             <Seal id={certificate.exam} year={certificate.issued.slice(-4)} />
-            <p className="soft">Amazon Web Services</p>
-            <h3>{certificate.name}</h3>
-            <p className="about">{certificate.text}</p>
-            <p className="issued"><span>Issued <b>{certificate.issued}</b></span> <span>Exam <b>{certificate.exam}</b></span></p>
+            <div>
+              <h3>{certificate.name}</h3>
+              <p>{certificate.text}</p>
+              <p className="issued"><span>Issued <b>{certificate.issued}</b></span> <span>Exam <b>{certificate.exam}</b></span></p>
+            </div>
           </article>
         ))}
-        <article className="certificate degree">
+        <article className="degree">
           <div>
-            <p className="soft">{education.place}</p>
             <h3>{education.degree}</h3>
-            <p className="issued"><span><b>{education.years}</b></span></p>
+            <p>{education.place}</p>
+            <p className="soft">{education.years}</p>
           </div>
           <p className="score"><b><Count value={education.cpi} /></b> CPI out of 10</p>
         </article>

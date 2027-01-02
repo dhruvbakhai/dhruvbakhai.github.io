@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "hairline-ui": {
+      "type": "http",
+      "url": "https://hairlineui.com/api/mcp"
+    },
+    "astryx": {
+      "type": "http",
+      "url": "https://astryx.atmeta.com/mcp"
+    }
+  }
+}

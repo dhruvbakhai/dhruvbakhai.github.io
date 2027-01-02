@@ -1,0 +1,27 @@
+{
+  "enabledPlugins": {
+    "hallmark@hallmark": true,
+    "unslop-ui@unslop-ui": true,
+    "21st@21st": true
+  },
+  "extraKnownMarketplaces": {
+    "hallmark": {
+      "source": {
+        "source": "github",
+        "repo": "nutlope/hallmark"
+      }
+    },
+    "unslop-ui": {
+      "source": {
+        "source": "github",
+        "repo": "felipebasurto/unslop-ui"
+      }
+    },
+    "21st": {
+      "source": {
+        "source": "github",
+        "repo": "21st-dev/claude-code-plugin"
+      }
+    }
+  }
+}

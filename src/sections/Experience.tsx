@@ -5,7 +5,7 @@ import { Tools } from '../Tools'
 export function Experience() {
   return (
     <section className="band" id="experience">
-      <Heading text="From pipelines to products," accent="across the whole stack" />
+      <Heading text="Where I have worked" />
       {jobs.map((job) => (
         <article className="job" key={job.company}>
           <div className="job-head">
@@ -17,8 +17,10 @@ export function Experience() {
             {job.work.map((item) => (
               <div key={item.name}>
                 <h4>{item.name}</h4>
-                <p>{item.text}</p>
-                <Tools list={item.tools} />
+                <div>
+                  <p>{item.text}</p>
+                  <Tools list={item.tools} />
+                </div>
               </div>
             ))}
           </div>

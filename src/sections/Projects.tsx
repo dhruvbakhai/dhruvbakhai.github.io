@@ -5,7 +5,7 @@ import { Tools } from '../Tools'
 export function Projects() {
   return (
     <section className="band" id="projects">
-      <Heading text="Two products," accent="from idea to working app" />
+      <Heading text="Two products, from idea to working app" />
       {projects.map((project) => (
         <article className={`project ${project.id}`} key={project.id}>
           <div className="project-text">
